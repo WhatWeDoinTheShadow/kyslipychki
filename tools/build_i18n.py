@@ -227,7 +227,7 @@ def ld(lang, faq_pairs):
         {"@type": "Organization", "@id": SITE + "/#org", "name": brand, "alternateName": ["Кислі пички", "Kysli Pychky"],
          "url": url, "logo": f"{SITE}/assets/logo-{lang}.svg", "email": "kyslipychki@gmail.com",
          "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "kyslipychki@gmail.com", "availableLanguage": ["uk", "en", "fr"]}},
-        {"@type": "WebSite", "@id": url + "#site", "url": url, "name": brand, "inLanguage": lang, "publisher": {"@id": SITE + "/#org"}},
+        {"@type": "WebSite", "@id": url + "#site", "url": url, "name": brand, "alternateName": ["Кислі пички", "Kysli Pychky", "kyslipychki.shop"], "inLanguage": lang, "publisher": {"@id": SITE + "/#org"}},
         {"@type": "WebPage", "@id": url, "url": url, "name": m["title"], "description": m["desc"], "inLanguage": lang,
          "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/og-{lang}.jpg", "width": 1200, "height": 630}},
         {"@type": "Product", "name": m["og_title"].split(" — ")[0], "description": m["desc"], "image": [f"{SITE}/og-{lang}.jpg", SITE + "/after.jpg"],
