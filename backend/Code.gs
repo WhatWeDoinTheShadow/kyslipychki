@@ -69,9 +69,8 @@ function doPost(e) {
     if (action === 'reviewStatus') return json_(updateReview_(body));
     if (action === 'reviewPhoto') return json_(getReviewPhoto_(body.id));
     if (action === 'sendReviewRequest') return json_(sendReviewRequest_(body.id, true));
+    if (action === 'sendPainting') return json_(sendPainting_(body.id, true));
     if (action === 'list') return json_({ ok: true, orders: listOrders_() });
-    if (action === 'notifyInfo') return json_({ ok: true, topic: ntfyTopic_() });
-    if (action === 'notifyTest') return json_(push_('Тест сповіщень 🔔', 'Якщо ти це бачиш — нові замовлення прилетять сюди.', 'default'));
     if (action === 'status') return json_(updateOrder_(body));
     if (action === 'photo') return json_(getPhoto_(body.id));
     return json_({ ok: false, error: 'unknown_action' });
@@ -157,6 +156,7 @@ function updateOrder_(b) {
         if (STATUSES.indexOf(b.status) < 0) throw new Error('bad_status');
         sh.getRange(i + 1, head.indexOf('status') + 1).setValue(b.status);
         if (b.status === 'done') sendReviewRequest_(b.id, false);
+        if (b.status === 'painting') { try { sendPainting_(b.id, false); } catch (e) { /* лист не критичний */ } }
       }
       if (b.note !== undefined) sh.getRange(i + 1, head.indexOf('note') + 1).setValue(clean_(b.note, 2000));
       sh.getRange(i + 1, head.indexOf('updated') + 1).setValue(new Date());
@@ -379,31 +379,6 @@ function notify_(o) {
       ].join('\n')
     });
   } catch (e) { /* лист не критичний */ }
-  push_('🎨 Нове замовлення ' + money_(o.total, o.currency),
-    o.name + (o.who === 'friend' ? ' (подарунок)' : ' (для себе)') + ' · ' + o.sizeLabel + (o.rush ? ' · терміново' : '') +
-    (o.lang !== 'uk' ? ' · ' + o.lang.toUpperCase() + ', ' + o.country : ' · ' + o.city) + '\n' + o.id, 'high');
-}
-
-// Пуш на телефон через ntfy.sh: тема — випадковий секрет у властивостях скрипта, видно лише в адмінці
-function ntfyTopic_() {
-  const props = PropertiesService.getScriptProperties();
-  let t = props.getProperty('NTFY_TOPIC');
-  if (!t) {
-    t = 'kp-' + Utilities.getUuid().replace(/-/g, '').slice(0, 20);
-    props.setProperty('NTFY_TOPIC', t);
-  }
-  return t;
-}
-
-function push_(title, msg, priority) {
-  try {
-    const r = UrlFetchApp.fetch('https://ntfy.sh/', {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      payload: JSON.stringify({ topic: ntfyTopic_(), title: title, message: msg, priority: priority === 'high' ? 5 : 3,
-        tags: ['art'], click: 'https://kyslipychki.shop/admin/' })
-    });
-    return { ok: r.getResponseCode() < 300 };
-  } catch (e) { return { ok: false, error: String(e) }; }
 }
 
 function esc_(t) {
@@ -431,7 +406,13 @@ const T_ = {
     rvGift: function (n) { return 'Портрет для ' + n + ' уже доїхав. Як пройшов момент, коли дарували? Нам дуже цікаво, чи вдалося розсмішити.'; },
     rvSelf: 'Ваш портрет уже вдома. Як він вам? Вдалося посміятися?',
     rvAsk: 'Якщо маєте хвилинку, залиште, будь ласка, короткий відгук: зірочки і пару слів. Художник читає кожен.',
-    rvLink: 'Залишити відгук про портрет', rvReply: 'Або просто відповідайте на цей лист, ми теж прочитаємо.'
+    rvLink: 'Залишити відгук про портрет', rvReply: 'Або просто відповідайте на цей лист, ми теж прочитаємо.',
+    ptSubject: function (id) { return 'Замовлення ' + id + ': художник уже малює'; },
+    ptGift: function (n) { return 'Хороші новини: портрет для ' + n + ' уже на мольберті. Художник малює, а сумне фото потроху перетворюється на щось смішне.'; },
+    ptSelf: 'Хороші новини: твій портрет уже на мольберті. Художник малює, а сумне фото потроху перетворюється на щось смішне.',
+    ptWhen: 'Щойно полотно висохне й поїде до тебе, ми напишемо й надішлемо номер відправлення.',
+    ptRemind: 'І головне, поки є час підготуватися:',
+    ptSelfMoment: 'Попроси когось зняти тебе, коли вперше розгорнеш полотно. Перша реакція буває лише раз.'
   },
   en: {
     brand: 'Sour Mugs', hi: 'Hi!', orderNo: 'Order',
@@ -453,7 +434,13 @@ const T_ = {
     rvGift: function (n) { return 'The portrait of ' + n + ' has arrived. How did the moment go when you gave it? We would love to know if it made them laugh.'; },
     rvSelf: 'Your portrait is home. How do you like it? Did it make you laugh?',
     rvAsk: 'If you have a minute, please leave a short review: a few stars and a couple of words. The artist reads every one.',
-    rvLink: 'Review your portrait', rvReply: "Or simply reply to this email, we'll read that too."
+    rvLink: 'Review your portrait', rvReply: "Or simply reply to this email, we'll read that too.",
+    ptSubject: function (id) { return 'Order ' + id + ': the artist is painting'; },
+    ptGift: function (n) { return 'Good news: the portrait of ' + n + ' is on the easel. The artist is painting, and that sad photo is slowly turning into something funny.'; },
+    ptSelf: 'Good news: your portrait is on the easel. The artist is painting, and that sad photo is slowly turning into something funny.',
+    ptWhen: "As soon as the canvas is dry and on its way, we'll email you the tracking number.",
+    ptRemind: 'And most importantly, while there is still time to prepare:',
+    ptSelfMoment: 'Ask someone to film you when you unwrap the canvas for the first time. A first reaction only happens once.'
   },
   fr: {
     brand: 'Mines Boudeuses', hi: 'Bonjour !', orderNo: 'Commande',
@@ -475,9 +462,51 @@ const T_ = {
     rvGift: function (n) { return 'Le portrait de ' + n + ' est bien arrivé. Comment s’est passé le moment du cadeau ? On aimerait beaucoup savoir s’il a fait rire.'; },
     rvSelf: 'Votre portrait est arrivé. Il vous plaît ? Vous avez ri ?',
     rvAsk: "Si vous avez une minute, laissez-nous un petit avis : quelques étoiles et deux mots. L'artiste les lit tous.",
-    rvLink: 'Donner mon avis sur le portrait', rvReply: 'Ou répondez simplement à cet e-mail, on le lira aussi.'
+    rvLink: 'Donner mon avis sur le portrait', rvReply: 'Ou répondez simplement à cet e-mail, on le lira aussi.',
+    ptSubject: function (id) { return 'Commande ' + id + " : l'artiste est en train de peindre"; },
+    ptGift: function (n) { return 'Bonne nouvelle : le portrait de ' + n + " est sur le chevalet. L'artiste peint, et la photo triste devient peu à peu quelque chose de drôle."; },
+    ptSelf: "Bonne nouvelle : votre portrait est sur le chevalet. L'artiste peint, et la photo triste devient peu à peu quelque chose de drôle.",
+    ptWhen: "Dès que la toile sera sèche et expédiée, nous vous enverrons le numéro de suivi.",
+    ptRemind: "Et surtout, tant qu'il reste du temps pour se préparer :",
+    ptSelfMoment: "Demandez à quelqu'un de vous filmer quand vous déballerez la toile pour la première fois. Une première réaction n'arrive qu'une fois."
   }
 };
+
+/** Блок «Зніми момент» — спільний для листа-підтвердження і листа «Малюємо». */
+function momentBlock_(L) {
+  return {
+    html: '<div style="background:#fff6d6;border-radius:12px;padding:16px 18px;margin:18px 0 16px">' +
+      '<div style="font-size:20px;font-weight:700;margin:0 0 8px">' + L.momentTitle + '</div>' +
+      '<p style="margin:0 0 12px">' + L.momentIntro + '</p><ol style="margin:0;padding-left:20px">' +
+      L.moment.map(function (x) { return '<li style="margin:0 0 8px"><b>' + x[0] + '.</b> ' + x[1] + '</li>'; }).join('') + '</ol></div>',
+    text: L.momentTitle.toUpperCase() + '\n' + L.momentIntro + '\n\n' +
+      L.moment.map(function (x, i) { return (i + 1) + '. ' + x[0] + '. ' + x[1]; }).join('\n')
+  };
+}
+
+/** Лист «Художник уже малює» + нагадування зняти момент. Автоматично один раз при статусі «Малюємо». */
+function sendPainting_(orderId, force) {
+  const props = PropertiesService.getScriptProperties();
+  const key = 'pt_sent_' + orderId;
+  if (!force && props.getProperty(key)) return { ok: true, skipped: true };
+  const o = findOrder_(orderId);
+  if (!o) throw new Error('not_found');
+  const L = T_[LANGS.indexOf(o.lang) >= 0 ? o.lang : 'uk'];
+  const gift = o.who === 'friend';
+  const intro = gift ? L.ptGift(o.name) : L.ptSelf;
+  const m = momentBlock_(L);
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1b1d2a;max-width:560px">' +
+    '<p>' + L.hi + '</p><p>' + esc_(intro) + '</p><p>' + L.ptWhen + '</p>' +
+    '<p style="margin:16px 0 0"><b>' + L.ptRemind + '</b></p>' +
+    (gift ? m.html : '<p>' + L.ptSelfMoment + '</p>') +
+    '<p>' + L.brand + '<br><span style="color:#6a6c7c">' + L.orderNo + ' ' + esc_(o.id) + '</span></p></div>';
+  const text = L.hi + '\n\n' + intro + '\n\n' + L.ptWhen + '\n\n' + L.ptRemind + '\n\n' +
+    (gift ? m.text : L.ptSelfMoment) + '\n\n' + L.brand + '\n' + L.orderNo + ' ' + o.id;
+  MailApp.sendEmail({ to: o.email, subject: L.ptSubject(o.id), name: L.brand,
+    replyTo: Session.getEffectiveUser().getEmail(), htmlBody: html, body: text });
+  props.setProperty(key, new Date().toISOString());
+  return { ok: true };
+}
 
 /** Лист-підтвердження замовнику мовою сайту, з якого прийшло замовлення. */
 function confirm_(o) {
@@ -528,7 +557,3 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Запусти один раз у редакторі (Run), щоб дати скрипту дозвіл на зовнішні запити (пуш)
-function testPush() {
-  Logger.log(JSON.stringify(push_('Тест сповіщень 🔔', 'Дозвіл надано, пуші працюють.', 'default')));
-}
