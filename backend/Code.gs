@@ -527,3 +527,8 @@ function clean_(v, max) {
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Запусти один раз у редакторі (Run), щоб дати скрипту дозвіл на зовнішні запити (пуш)
+function testPush() {
+  Logger.log(JSON.stringify(push_('Тест сповіщень 🔔', 'Дозвіл надано, пуші працюють.', 'default')));
+}
