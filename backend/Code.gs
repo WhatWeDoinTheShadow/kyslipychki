@@ -70,6 +70,8 @@ function doPost(e) {
     if (action === 'reviewPhoto') return json_(getReviewPhoto_(body.id));
     if (action === 'sendReviewRequest') return json_(sendReviewRequest_(body.id, true));
     if (action === 'list') return json_({ ok: true, orders: listOrders_() });
+    if (action === 'notifyInfo') return json_({ ok: true, topic: ntfyTopic_() });
+    if (action === 'notifyTest') return json_(push_('Тест сповіщень 🔔', 'Якщо ти це бачиш — нові замовлення прилетять сюди.', 'default'));
     if (action === 'status') return json_(updateOrder_(body));
     if (action === 'photo') return json_(getPhoto_(body.id));
     return json_({ ok: false, error: 'unknown_action' });
@@ -377,6 +379,31 @@ function notify_(o) {
       ].join('\n')
     });
   } catch (e) { /* лист не критичний */ }
+  push_('🎨 Нове замовлення ' + money_(o.total, o.currency),
+    o.name + (o.who === 'friend' ? ' (подарунок)' : ' (для себе)') + ' · ' + o.sizeLabel + (o.rush ? ' · терміново' : '') +
+    (o.lang !== 'uk' ? ' · ' + o.lang.toUpperCase() + ', ' + o.country : ' · ' + o.city) + '\n' + o.id, 'high');
+}
+
+// Пуш на телефон через ntfy.sh: тема — випадковий секрет у властивостях скрипта, видно лише в адмінці
+function ntfyTopic_() {
+  const props = PropertiesService.getScriptProperties();
+  let t = props.getProperty('NTFY_TOPIC');
+  if (!t) {
+    t = 'kp-' + Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+    props.setProperty('NTFY_TOPIC', t);
+  }
+  return t;
+}
+
+function push_(title, msg, priority) {
+  try {
+    const r = UrlFetchApp.fetch('https://ntfy.sh/', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ topic: ntfyTopic_(), title: title, message: msg, priority: priority === 'high' ? 5 : 3,
+        tags: ['art'], click: 'https://kyslipychki.shop/admin/' })
+    });
+    return { ok: r.getResponseCode() < 300 };
+  } catch (e) { return { ok: false, error: String(e) }; }
 }
 
 function esc_(t) {

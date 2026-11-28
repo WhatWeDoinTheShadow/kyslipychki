@@ -161,10 +161,30 @@ function login(msg=''){
   });
 }
 
+async function notifyPanel(){
+  const p=$('#ntp');if(!p.hidden){p.hidden=true;return;}
+  p.hidden=false;p.innerHTML='<p>Завантажую…</p>';
+  try{
+    const {topic}=await call({action:'notifyInfo'});
+    const web='https://ntfy.sh/'+topic;
+    p.innerHTML=`<h3 style="font:700 28px Caveat,cursive;margin:0 0 8px">Пуш про нові замовлення</h3>
+    <ol style="margin:0 0 12px;padding-left:20px;line-height:1.6">
+    <li>Встанови безкоштовний застосунок <b>ntfy</b>: <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></li>
+    <li>Відкрий у ньому «+» (Subscribe to topic) і встав тему: <code id="tp" style="user-select:all;font-weight:700">${topic}</code> <button class="btn" id="tpc" style="height:32px;padding:0 10px">Копіювати</button></li>
+    <li>Дозволь сповіщення й натисни «Тест».</li></ol>
+    <p style="margin:0 0 12px;font-size:14px;opacity:.75">Тема — це секрет: хто її знає, бачить сповіщення. Нікому не пересилай. На комп'ютері можна відкрити <a href="${web}" target="_blank" rel="noopener">${web}</a>.</p>
+    <button class="btn" id="tpt">Надіслати тест</button> <span id="tps"></span>`;
+    $('#tpc').onclick=()=>navigator.clipboard.writeText(topic).then(()=>$('#tpc').textContent='Скопійовано');
+    $('#tpt').onclick=async()=>{$('#tps').textContent='Надсилаю…';try{const r=await call({action:'notifyTest'});$('#tps').textContent=r.ok?'Надіслано — перевір телефон':'Не вдалося';}catch(e){$('#tps').textContent='Помилка';}};
+  }catch(e){p.innerHTML='<p>Не вдалося завантажити: '+e.message+'</p>';}
+}
+
 function shell(){
   $('#app').innerHTML=`<header><div class="tabs"><button class="tab" data-v="orders" aria-pressed="${view==='orders'}">Замовлення</button><button class="tab" data-v="reviews" aria-pressed="${view==='reviews'}">Відгуки<span id="rvc"></span></button></div>
   <button class="ib" id="rf" aria-label="Оновити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+  <button class="ib" id="nt" aria-label="Сповіщення на телефон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
   <button class="ib" id="lo" aria-label="Вийти">Вийти</button></header>
+  <section class="detail" id="ntp" hidden style="margin:0 0 14px"></section>
   <main id="rvmain" ${view==='reviews'?'':'hidden'}><div class="list" id="rvlist"><div class="empty">Завантажую відгуки…</div></div></main>
   <main id="ormain" ${view==='orders'?'':'hidden'}><div class="stats" id="stats"></div><div class="srcs" id="srcs"></div>
   <div class="chips" id="chips" role="toolbar" aria-label="Фільтр за статусом"></div>
@@ -173,6 +193,7 @@ function shell(){
   $('#rf').onclick=()=>load(true);
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===view));$('#rvmain').hidden=view!=='reviews';$('#ormain').hidden=view!=='orders';if(view==='reviews')loadReviews();});
   $('#lo').onclick=()=>{keep.clear();token=null;login();};
+  $('#nt').onclick=notifyPanel;
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();renderList();};
   renderAll();
 }
