@@ -5,10 +5,12 @@ import json, os, sys, html
 REPO = sys.argv[1]
 SITE = "https://kyslipychki.shop"
 TODAY = "2026-11-27"
+UPDATED = "2026-12-26"  # дата останньої змістової правки українських сторінок
 ORDER = "/#order"
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n_home import SLUGS, BRAND as BRAND_I18N, PRICES as PRICES_INTL
+import pages_uk
 
 LANG = "uk"
 GA = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXWSKHWM"></script>
@@ -21,7 +23,9 @@ LOCALE = {"uk": "uk_UA", "en": "en_US", "fr": "fr_FR"}
 
 UI = {
   "uk": dict(menu=[("/", "Головна"), ("/#how", "Як це працює"), ("/#prices", "Ціни"), ("/portret-po-foto/", "Портрет по фото"),
-                   ("/sharzh-po-foto/", "Шарж по фото"), ("/blog/", "Блог"), ("/#faq", "Питання")],
+                   ("/sharzh-po-foto/", "Шарж по фото"), ("/portret-maslom-po-foto/", "Портрет олією"),
+                   ("/smishnyi-podarunok/", "Смішний подарунок"), ("/blog/", "Блог"), ("/#faq", "Питання")],
+             foot=[("/portret-maslom-po-foto/", "Портрет олією"), ("/smishnyi-podarunok/", "Смішний подарунок")],
              top=[("/portret-po-foto/", "Портрет по фото"), ("/sharzh-po-foto/", "Шарж по фото"), ("/blog/", "Блог")],
              main_menu="Головне меню", home_aria="Кислі пички, на головну", order="Замовити", order_portrait="Замовити портрет",
              burger="Меню", tagline="Портрети фарбами на полотні для тих, кому зараз сумно.", privacy="Політика конфіденційності",
@@ -32,9 +36,9 @@ UI = {
              cookie_more="Детальніше", allow="Дозволити", deny="Лише необхідні",
              help="""<div class="help">
   <b>Якщо людина говорить, що не хоче жити, спершу не подарунок, а розмова з тими, хто вміє допомагати.</b>
-  Lifeline Ukraine, цілодобово і безкоштовно:
-  <div class="num">7333</div>
-  Можна подзвонити або написати на <a href="https://lifelineukraine.com">lifelineukraine.com</a>.
+  «Людина в біді», цілодобово, безкоштовно й анонімно:
+  <div class="num"><a href="tel:0800210160">0 800 210 160</a></div>
+  Ще одна цілодобова лінія, Українського ветеранського фонду: <a href="tel:0800332029">0 800 33 20 29</a>. Актуальний перелік: <a href="https://howareu.com/hot-lines" rel="noopener">howareu.com</a>. Якщо є загроза життю просто зараз, телефонуй 112 або 103.
 </div>"""),
   "en": dict(menu=[("/en/", "Home"), ("/en/#how", "How it works"), ("/en/#prices", "Prices"), ("/en/portrait-from-photo/", "Portrait from photo"),
                    ("/en/caricature-from-photo/", "Caricature from photo"), ("/en/blog/", "Blog"), ("/en/#faq", "FAQ")],
@@ -126,7 +130,7 @@ def logo_src():
 
 def footer():
     ui = UI[LANG]
-    top = "".join(f'\n    <a href="{a}">{t}</a>' for a, t in ui["top"])
+    top = "".join(f'\n    <a href="{a}">{t}</a>' for a, t in ui["top"] + ui.get("foot", []))
     return f"""<footer class="band">
   <div>
     <a class="logo" href="{HOME[LANG]}" aria-label="{BRAND[LANG]}"><img src="{logo_src()}" alt="{BRAND[LANG]}" width="186" height="56"></a>
@@ -204,7 +208,7 @@ def page(path, title, desc, body, graph, og_type="website", image=None):
     CUR_KEY = REV.get(path, path)
     url = SITE + path
     image = image or wide(path)
-    graph = graph + [{"@type": "WebPage", "@id": url, "url": url, "name": title, "inLanguage": LANG,
+    graph = graph + [{"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": LANG,
                       "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + image, "width": 1200, "height": 630},
                       "isPartOf": {"@type": "WebSite", "url": SITE + HOME[LANG], "name": BRAND[LANG]}},
                      {"@type": "SiteNavigationElement", "name": [t for _, t in UI[LANG]["menu"]], "url": [SITE + a for a, _ in UI[LANG]["menu"]]}]
@@ -217,6 +221,9 @@ def page(path, title, desc, body, graph, og_type="website", image=None):
     alts = ALT.get(CUR_KEY)
     alt_links = ("".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{alts[l]}">' for l in ("uk", "en", "fr"))
                  + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{alts["en"]}">') if alts else ""
+    art = next((g for g in graph if g.get("@type") == "BlogPosting"), None)
+    art_meta = (f'\n<meta property="article:published_time" content="{art["datePublished"]}">\n<meta property="article:modified_time" content="{art["dateModified"]}">'
+                if art else "")
     doc = f"""<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -234,6 +241,9 @@ def page(path, title, desc, body, graph, og_type="website", image=None):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(cover(path)[1] if CUR_KEY in COVERS else title)}">{art_meta}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -270,6 +280,7 @@ COVERS = {
     "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": ("/assets/covers/podaruvaty.jpg", "Людина сміється, побачивши подарований портрет"),
     "/blog/druk-chy-zhyvopys-portret-z-foto/": ("/assets/covers/druk.jpg", "Рука художника на тлі портрета фарбами"),
 }
+COVERS.update(pages_uk.COVERS)
 WIDE = {k: v[0].replace(".jpg", "-wide.jpg") for k, v in COVERS.items() if k != "/"}
 WIDE["/"] = "/og.jpg"
 COVER_ALT = {
@@ -313,7 +324,7 @@ CARDS = [("/", "Сумна фотка = смішний портрет", "Як м
          ("/portret-po-foto/", "Портрет по фото на замовлення", "Живопис фарбами на полотні, від 1700 ₴, доставка по Україні."),
          ("/sharzh-po-foto/", "Шарж по фото на полотні", "Добрий шарж, де смішні обставини, а не зовнішність."),
          ("/blog/shcho-podaruvaty-druhu-yakomu-vazhko/", "Що подарувати другу, якому зараз важко", "9 ідей без тиску і як подарувати делікатно."),
-         ("/blog/druk-chy-zhyvopys-portret-z-foto/", "Друк на полотні чи живопис", "У чому різниця і як не купити друк під виглядом картини.")]
+         ("/blog/druk-chy-zhyvopys-portret-z-foto/", "Друк на полотні чи живопис", "У чому різниця і як не купити друк під виглядом картини.")] + pages_uk.CARDS
 
 
 def card(u, t, d):
@@ -329,6 +340,9 @@ def cards_ld(items, name):
 
 
 def more_items(exclude):
+    if LANG == "uk" and exclude in pages_uk.RELATED:
+        by = {c[0]: c for c in cards_list()}
+        return [by[u] for u in pages_uk.RELATED[exclude]]
     return [c for c in cards_list() if c[0] != exclude]
 
 
@@ -339,16 +353,6 @@ def more_links(exclude):
 
 def hero_cover(u):
     return (f'<figure class="cover"><img src="{wide(u)}" alt="{cover(u)[1]}" width="1200" height="630" fetchpriority="high"></figure>')
-
-
-def old_more_links(exclude):
-    links = [("/portret-po-foto/", "Портрет по фото на замовлення"),
-             ("/sharzh-po-foto/", "Шарж по фото на полотні"),
-             ("/blog/shcho-podaruvaty-druhu-yakomu-vazhko/", "Що подарувати другу, якому зараз важко"),
-             ("/blog/druk-chy-zhyvopys-portret-z-foto/", "Друк на полотні чи живопис: у чому різниця"),
-             ("/", "Кислі пички: сумна фотка = смішний портрет")]
-    li = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in links if u != exclude)
-    return f'<section class="band more"><div class="narrow"><h2>Читати далі</h2><ul>{li}</ul></div></section>'
 
 
 pages = []
@@ -368,15 +372,16 @@ body = f"""<header class="hero band"><div class="wrap grid">
     <p class="lead">Надсилаєш фото, художник малює портрет фарбами на справжньому полотні з підрамником. Руками, а не принтером. Від 1700 ₴, доставка по Україні Новою поштою.</p>
     <div class="ctas"><a class="btn" href="{ORDER}">Замовити портрет</a><a class="btn ghost" href="#prices">Ціни</a></div>
   </div>
-  <figure><img src="/after.jpg" alt="Портрет по фото, намальований фарбами на полотні" width="900" height="1261"><figcaption>намальовано руками</figcaption></figure>
+  <figure><img src="/after.jpg" alt="Портрет по фото, намальований фарбами на полотні" width="900" height="1261" fetchpriority="high"><figcaption>намальовано руками</figcaption></figure>
 </div></header>
 <main class="band"><article class="narrow">
   <h2>Чим наш портрет відрізняється від «картини з фото»</h2>
-  <p>Більшість пропозицій «портрет з фото на полотні» насправді друк: фото обробляють у редакторі й друкують на тканині. Ми робимо інакше. Художник дивиться на твоє фото і пише картину з нуля, мазок за мазком. Тому кожен портрет єдиний у своєму роді, а на полотні видно живу фактуру фарби. Детальніше про різницю пишемо в статті <a href="/blog/druk-chy-zhyvopys-portret-z-foto/">«Друк на полотні чи живопис»</a>.</p>
+  <p>Більшість пропозицій «портрет з фото на полотні» насправді друк: фото обробляють у редакторі й друкують на тканині. Ми робимо інакше. Художник дивиться на твоє фото і пише картину з нуля, мазок за мазком. Тому кожен портрет єдиний у своєму роді, а на полотні видно живу фактуру фарби. Детальніше про різницю пишемо в статті <a href="/blog/druk-chy-zhyvopys-portret-z-foto/">«Друк на полотні чи живопис»</a>. Обираєш між олією, акрилом і пастеллю? Порівняння є на сторінці <a href="/portret-maslom-po-foto/">«Портрет маслом по фото»</a>.</p>
   <p>І ще одна відмінність: ми малюємо не парадні портрети, а теплі й трохи смішні. Як саме це працює, показуємо на головній: <a href="/">сумна фотка перетворюється на смішний портрет з фото на полотні</a>. Сумна фотка стає картиною, на якій смішними є обставини: власна дощова хмаринка, гора посуду, кіт, що сидить на голові. Над зовнішністю не жартуємо ніколи.</p>
 
   <h2 id="prices">Ціни на портрет по фото</h2>
   {price_cards()}
+  <p>Як ці ціни виглядають поруч з іншими студіями, друком і цифровими портретами, показуємо в огляді <a href="/blog/skilky-koshtuie-portret-z-foto/">«Скільки коштує портрет з фото»</a>.</p>
 
   <h2>Як замовити портрет з фото</h2>
   <ol>
@@ -398,7 +403,7 @@ body = f"""<header class="hero band"><div class="wrap grid">
   {faq_html(faq1)}
 </article></main>
 {more_links(P)}"""
-pages.append(page(P, "Портрет по фото на замовлення фарбами на полотні — Кислі пички",
+pages.append(page(P, "Портрет по фото на замовлення: ціна від 1700 ₴ — Кислі пички",
     "Портрет по фото, намальований художником руками фарбами на полотні, а не друк. Від 1700 ₴, 3–5 днів, доставка Новою поштою по Україні.",
     body, [offer_ld("Портрет по фото на полотні", "Портрет по фото, намальований художником фарбами на полотні", P), faq_ld(faq1),
            crumbs_ld([("Головна", "/"), ("Портрет по фото", P)])]))
@@ -419,11 +424,11 @@ body = f"""<header class="hero band"><div class="wrap grid">
     <p class="lead">Добрий, смішний шарж із сумного фото. Художник малює його фарбами на справжньому полотні: це подарунок, який повісять на стіну, а не картинка в телефоні. Від 1700 ₴.</p>
     <div class="ctas"><a class="btn" href="{ORDER}">Замовити шарж</a><a class="btn ghost" href="#how">Як це працює</a></div>
   </div>
-  <figure><img src="/before.jpg" alt="Сумне селфі, з якого художник малює шарж" width="720" height="899"><figcaption>було сумно</figcaption></figure>
+  <figure><img src="/before.jpg" alt="Сумне селфі, з якого художник малює шарж" width="720" height="899" fetchpriority="high"><figcaption>було сумно</figcaption></figure>
 </div></header>
 <main class="band"><article class="narrow">
   <h2>Шарж, над яким сміються разом</h2>
-  <p>Звичайний шарж збільшує ніс і вуха. Наш шарж збільшує обставини. Якщо в людини тиждень, як осіння злива, на картині над нею буде власна маленька хмаринка. Якщо вона тоне в дедлайнах, то сидітиме на горі паперів із чашкою кави. Людина лишається собою і гарною, смішною стає ситуація.</p>
+  <p>Звичайний шарж збільшує ніс і вуха. Наш шарж збільшує обставини. Якщо в людини тиждень, як осіння злива, на картині над нею буде власна маленька хмаринка. Якщо вона тоне в дедлайнах, то сидітиме на горі паперів із чашкою кави. Людина лишається собою і гарною, смішною стає ситуація. Чим це відрізняється від карикатури, пояснюємо в статті <a href="/blog/sharzh-i-karykatura-riznytsia/">«Шарж і карикатура: яка різниця»</a>.</p>
   <p>Тому такий шарж можна подарувати навіть тому, кому зараз невесело. Приклади «було / стало» є на <a href="/">головній сторінці Кислих пичок</a>. Він не каже «збадьорся», він каже «я бачу, як тобі, і я поруч».</p>
 
   <h2 id="how">Як ми малюємо шарж по фото</h2>
@@ -441,6 +446,7 @@ body = f"""<header class="hero band"><div class="wrap grid">
   <h2>Кому дарують такий шарж</h2>
   <ul>
     <li><b>Другу, якому зараз важко.</b> Лагідний спосіб сказати «я поруч» без зайвих слів.</li>
+    <li><b>Другу чи подрузі на день народження</b>, якщо потрібен <a href="/smishnyi-podarunok/">смішний подарунок з фото</a>.</li>
     <li><b>Колезі, що вигорів</b> на проєкті, як привід посміятися разом, а не з нього.</li>
     <li><b>Собі</b>, щоб повісити поганий день на стіну і більше його не боятися.</li>
   </ul>
@@ -450,7 +456,7 @@ body = f"""<header class="hero band"><div class="wrap grid">
   {faq_html(faq2)}
 </article></main>
 {more_links(S)}"""
-pages.append(page(S, "Шарж по фото на полотні фарбами в подарунок — Кислі пички",
+pages.append(page(S, "Шарж по фото на замовлення, на полотні від 1700 ₴ — Кислі пички",
     "Добрий шарж по фото, намальований руками фарбами на полотні. Смішні обставини, а не зовнішність. Від 1700 ₴, 3–5 днів, доставка по Україні.",
     body, [offer_ld("Шарж по фото на полотні", "Шарж по фото, намальований художником фарбами на полотні", S), faq_ld(faq2),
            crumbs_ld([("Головна", "/"), ("Шарж по фото", S)])]))
@@ -475,7 +481,7 @@ body = f"""<main class="band"><article class="narrow">
   <h3>3. Щось м'яке і тепле</h3>
   <p>Плед, теплі шкарпетки, худі на розмір більше. Речі, в які можна загорнутися, дають відчуття безпеки без жодних зусиль.</p>
   <h3>4. Записка або лист від руки</h3>
-  <p>Кілька чесних речень: за що ти цінуєш друга, який спільний спогад тебе смішить. Без «все буде добре». Такі записки зберігають роками.</p>
+  <p>Кілька чесних речень: за що ти цінуєш друга, який спільний спогад тебе смішить. Без «все буде добре». Такі записки зберігають роками. Не знаєш, з чого почати? Ось <a href="/blog/yak-pidtrymaty-druha-slovamy/">готові слова підтримки</a>.</p>
   <h3>5. Спільний час без зобов'язань</h3>
   <p>«Я буду поруч у неділю, можемо подивитися серіал, можемо мовчати». Важливо дати можливість відмовитися без провини.</p>
   <h3>6. Кімнатна рослина, яку важко вбити</h3>
@@ -507,7 +513,7 @@ body = f"""<main class="band"><article class="narrow">
 </article></main>
 {more_links(B1)}"""
 pages.append(page(B1, t1 + " — Кислі пички", d1, body, [
-    {"@type": "BlogPosting", "headline": t1, "description": d1, "datePublished": TODAY, "dateModified": TODAY,
+    {"@type": "BlogPosting", "headline": t1, "description": d1, "datePublished": TODAY, "dateModified": UPDATED,
      "inLanguage": "uk", "mainEntityOfPage": SITE + B1, "image": SITE + WIDE[B1],
      "author": {"@type": "Organization", "name": "Кислі пички", "url": SITE + "/"},
      "publisher": {"@id": SITE + "/#org"}},
@@ -522,12 +528,12 @@ body = f"""<main class="band"><article class="narrow">
   <h1>{t2}</h1>
   <p class="meta">26 листопада 2026 · 5 хвилин читання</p>
   {hero_cover(B2)}
-  <p>Шукаєш «картину з фото на полотні» і бачиш сотні пропозицій із дуже різними цінами: від кількох сотень гривень до кількох тисяч. Здебільшого причина не в жадібності художників, а в тому, що під однією назвою продають два різні продукти: <b>друк</b> і <b>живопис</b>.</p>
+  <p>Шукаєш «картину з фото на полотні» і бачиш сотні пропозицій із дуже різними цінами: від кількох сотень гривень до кількох тисяч. Здебільшого причина не в жадібності художників, а в тому, що під однією назвою продають два різні продукти: <b>друк</b> і <b>живопис</b>. Скільки просять за кожен, ми звели в <a href="/blog/skilky-koshtuie-portret-z-foto/">порівнянні цін на портрет з фото</a>.</p>
 
   <h2>Коротко: чим вони відрізняються</h2>
   <div class="scroll"><table class="tbl">
     <tr><th></th><th>Друк фото на полотні</th><th>Портрет фарбами</th></tr>
-    <tr><td><b>Як роблять</b></td><td>Фото обробляють у редакторі й друкують принтером на тканині</td><td>Художник пише картину з нуля, дивлячись на фото</td></tr>
+    <tr><td><b>Як роблять</b></td><td>Фото обробляють у редакторі й друкують принтером на тканині</td><td>Художник <a href="/blog/kartynu-pyshut-chy-maliuiut/">пише (або малює)</a> картину з нуля, дивлячись на фото</td></tr>
     <tr><td><b>Поверхня</b></td><td>Рівна, як у фотографії</td><td>Видно мазки, рельєф фарби, сліди пензля</td></tr>
     <tr><td><b>Унікальність</b></td><td>Можна надрукувати скільки завгодно копій</td><td>Одна-єдина картина</td></tr>
     <tr><td><b>Термін</b></td><td>Зазвичай 1–2 дні</td><td>Кілька днів роботи художника</td></tr>
@@ -554,15 +560,19 @@ body = f"""<main class="band"><article class="narrow">
 </article></main>
 {more_links(B2)}"""
 pages.append(page(B2, "Друк на полотні чи портрет фарбами: у чому різниця — Кислі пички", d2, body, [
-    {"@type": "BlogPosting", "headline": t2, "description": d2, "datePublished": TODAY, "dateModified": TODAY,
+    {"@type": "BlogPosting", "headline": t2, "description": d2, "datePublished": TODAY, "dateModified": UPDATED,
      "inLanguage": "uk", "mainEntityOfPage": SITE + B2, "image": SITE + WIDE[B2],
      "author": {"@type": "Organization", "name": "Кислі пички", "url": SITE + "/"},
      "publisher": {"@id": SITE + "/#org"}},
     crumbs_ld([("Головна", "/"), ("Блог", "/blog/"), ("Друк чи живопис", B2)])], og_type="article"))
 
+# ---------- нові посадкові й статті ----------
+_new, new_posts = pages_uk.build(sys.modules[__name__])
+pages += _new
+
 # ---------- 5. Блог: список ----------
 BL = "/blog/"
-posts = [(B1, t1, d1), (B2, t2, d2)]
+posts = new_posts + [(B1, t1, d1), (B2, t2, d2)]
 cards = "".join(f'<a class="post" href="{u}"><img src="{COVERS[u][0]}" alt="{COVERS[u][1]}" width="600" height="450" loading="lazy"><h2>{t}</h2><p>{d}</p></a>' for u, t, d in posts)
 body = f"""<main class="band"><div class="wrap">
   {crumbs_html([("Головна", "/"), ("Блог", BL)])}
@@ -571,7 +581,7 @@ body = f"""<main class="band"><div class="wrap">
   <div class="posts">{cards}</div>
 </div></main>"""
 pages.append(page(BL, "Блог про подарунки й портрети з фото — Кислі пички",
-    "Статті Кислих пичок: що подарувати другу, якому важко, чим живопис відрізняється від друку, як замовити портрет з фото.",
+    "Статті Кислих пичок: як підтримати друга, що подарувати, скільки коштує портрет з фото, чим шарж відрізняється від карикатури.",
     body, [{"@type": "Blog", "name": "Блог Кислих пичок", "url": SITE + BL, "inLanguage": "uk",
             "blogPost": [{"@type": "BlogPosting", "headline": t, "url": SITE + u} for u, t, d in posts]},
            crumbs_ld([("Головна", "/"), ("Блог", BL)])]))
@@ -589,13 +599,43 @@ for key in ["/"] + [REV.get(p, p) for p in pages]:
         urls.append((key, ALT.get(key, {"uk": key})))
 items = []
 for key, alts in urls:
-    links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{alts[l]}"/>' for l in ("uk", "en", "fr") if l in alts)
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{alts[l]}"/>' for l in ("uk", "en", "fr") if l in alts) if len(alts) > 1 else ""
     if "en" in alts:
         links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{alts["en"]}"/>'
     for l in ("uk", "en", "fr"):
         if l in alts:
-            items.append(f"  <url><loc>{SITE}{alts[l]}</loc><lastmod>{TODAY}</lastmod>{links}</url>\n")
+            items.append(f"  <url><loc>{SITE}{alts[l]}</loc><lastmod>{UPDATED if l == "uk" else TODAY}</lastmod>{links}</url>\n")
 sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
       + "".join(items) + "</urlset>\n")
 open(os.path.join(REPO, "sitemap.xml"), "w").write(sm)
+
+# ---------- 404 ----------
+LANG = "uk"
+CUR_KEY = "/"
+page("/404/", "Сторінку не знайдено — Кислі пички", "Такої сторінки немає.", f"""<main class="band"><div class="narrow">
+  <h1>Кисла пичка: такої сторінки немає</h1>
+  <p>Можливо, адреса змінилася або в неї закралася помилка. Ось куди можна піти звідси.</p>
+  <ul><li><a href="/">На головну</a></li><li><a href="/portret-po-foto/">Портрет по фото</a></li><li><a href="/sharzh-po-foto/">Шарж по фото</a></li><li><a href="/blog/">Блог</a></li></ul>
+</div></main>""", [])
+_p = os.path.join(REPO, "404", "index.html")
+_h = open(_p).read().replace('content="index,follow,max-image-preview:large"', 'content="noindex"').replace(f'<link rel="canonical" href="{SITE}/404/">', "")
+open(os.path.join(REPO, "404.html"), "w").write(_h)
+os.remove(_p); os.rmdir(os.path.dirname(_p))
+
+# ---------- картки на головній (лише українська версія) ----------
+LANG = "uk"
+_ip = os.path.join(REPO, "index.html")
+_i = open(_ip).read()
+_cards = [c for c in more_items("/")]
+import re as _re
+_i = _re.sub(r'(<section class="band" id="read">.*?<div class="pcards">).*?(</div>\s*</div>\s*</section>)',
+             lambda m: m.group(1) + "".join(card(*c) for c in _cards[:4]) + "<!--uk-only-->" + "".join(card(*c) for c in _cards[4:]) + "<!--/uk-only-->" + m.group(2), _i, count=1, flags=_re.S)
+_a = _i.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
+_b = _i.index("</script>", _a)
+_ld = json.loads(_i[_a:_b])
+for _g in _ld["@graph"]:
+    if _g["@type"] == "ItemList":
+        _g["itemListElement"] = cards_ld(_cards, _g["name"])["itemListElement"]
+_i = _i[:_a] + json.dumps(_ld, ensure_ascii=False) + _i[_b:]
+open(_ip, "w").write(_i)
 print("\n".join(pages))

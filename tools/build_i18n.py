@@ -239,6 +239,7 @@ def ld(lang, faq_pairs):
 
 def build(lang):
     s = open(os.path.join(ROOT, "index.html")).read()
+    s = re.sub(r"\s*<!--uk-only-->.*?<!--/uk-only-->", "", s, flags=re.S)  # нові статті є лише українською
     m = META[lang]
     s = s.replace('<html lang="uk">', f'<html lang="{lang}">', 1)
     s = re.sub(r"<title>.*?</title>", f"<title>{m['title']}</title>", s, count=1)
