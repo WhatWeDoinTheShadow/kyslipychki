@@ -41,8 +41,8 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
 </script>
 <script src="/config.js" defer></script>
 <!--ui--><link rel="preload" href="/assets/fonts/caveat-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/page.css?v=20261226b">
-<script type="module" src="/assets/ui/site.js?v=20261226b"></script><!--/ui-->
+<link rel="stylesheet" href="/assets/page.css?v=20261226d">
+<script type="module" src="/assets/ui/site.js?v=20261226d"></script><!--/ui-->
 </head>
 <body>
 <!--nav--><nav aria-label="Головне меню">
@@ -119,7 +119,57 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
 
 <section class="band tinted" id="idea">
   <div class="wrap idea">
-    <img src="/smile.jpg" alt="Широка усмішка чоловіка з бородою крупним планом" width="900" height="1200" loading="lazy">
+    <button class="mirror" type="button" aria-pressed="false" aria-label="Дзеркало з кислою пичкою. Натисни, і вона засміється">
+      <svg viewBox="0 0 480 640" aria-hidden="true"><defs>
+        <filter id="mr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+        <filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .22" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/></filter>
+        <clipPath id="mc"><ellipse cx="240" cy="236" rx="182" ry="212"/></clipPath></defs>
+        <g filter="url(#mr)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M212 446h56l12 150q2 32-40 32t-40-32z" fill="#ff5a5f" stroke="#1b1d2a" stroke-width="6"/>
+          <path d="M226 500l-4 88" stroke="#ffb3b5" stroke-width="8" fill="none"/>
+          <ellipse cx="240" cy="236" rx="206" ry="228" fill="#ff5a5f" stroke="#1b1d2a" stroke-width="6"/>
+          <path d="M58 170q26-92 104-128" stroke="#ffb3b5" stroke-width="9" fill="none"/>
+        </g>
+        <g clip-path="url(#mc)">
+          <rect x="40" y="10" width="400" height="450" fill="#a9bdf2"/>
+          <g filter="url(#mb)" fill="none" stroke-width="26" opacity=".55"><path d="M40 60h400M40 170h400M40 290h400" stroke="#c3d1f8"/><path d="M40 115h400M40 230h400M40 340h400" stroke="#8ea6ea"/></g>
+          <g class="m-happy" filter="url(#mr)"><rect x="40" y="10" width="400" height="450" fill="#ffd23f"/><g stroke="#ffe99b" stroke-width="20" stroke-linecap="round"><path d="M240 230L240-10M240 230L70 20M240 230L410 20M240 230L20 150M240 230L460 150M240 230L20 300M240 230L460 300"/></g></g>
+          <g filter="url(#mr)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M70 470q10-92 104-104l66 18 66-18q94 12 104 104z" fill="#7f9a86"/>
+            <path d="M104 450q12-50 60-62M372 450q-10-44-52-60" stroke="#5f7d6c" stroke-width="12" fill="none"/>
+            <path d="M204 330h72v56q-36 24-72 0z" fill="#ead9b0"/>
+            <path d="M200 372q40 20 80 0" stroke="#d22f3a" stroke-width="13" fill="none"/>
+            <path d="M222 382v44M256 382v28" stroke="#d22f3a" stroke-width="6" fill="none"/>
+            <path d="M240 84c-86 0-112 62-108 140 4 78 48 136 108 136s104-58 108-136c4-78-22-140-108-140z" fill="#f6e9cb" stroke="#ffd23f" stroke-width="8"/>
+          </g>
+          <g filter="url(#mb)" fill="none" stroke-linecap="round"><path d="M236 88C150 78 112 150 112 236q0 70-26 116" stroke="#7d5ba6" stroke-width="34"/><path d="M244 88c86-10 124 62 124 148q0 70 26 116" stroke="#7d5ba6" stroke-width="34"/><path d="M226 84q-86 6-96 116M254 84q86 6 96 116" stroke="#5d3f86" stroke-width="10"/><path d="M104 240q0 50-16 90M378 240q0 50 14 90" stroke="#a586c9" stroke-width="7"/></g>
+          <g filter="url(#mr)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M244 216q-20 36-18 48 12 12 30 2" stroke="#e0b21c" stroke-width="10"/>
+            <g class="m-sad">
+              <path d="M150 164q26-22 60-26M330 164q-26-22-60-26" stroke="#5d3f86" stroke-width="10"/>
+              <ellipse cx="190" cy="208" rx="32" ry="27" fill="#fff"/><ellipse cx="290" cy="208" rx="32" ry="27" fill="#fff"/>
+              <circle cx="194" cy="218" r="10" fill="#1b1d2a"/><circle cx="286" cy="218" r="10" fill="#1b1d2a"/>
+              <path d="M158 206a32 27 0 0 1 64 0zM258 206a32 27 0 0 1 64 0z" fill="#ead9b0"/><path d="M158 206h64M258 206h64" stroke="#1b1d2a" stroke-width="5"/>
+              <path d="M198 316q14-28 42-22 28-6 42 22-20-8-42-8t-42 8z" fill="#d22f3a" stroke="#d22f3a" stroke-width="5"/>
+              <path d="M206 322q34 20 68 0-10-12-34-12t-34 12z" fill="#ff7a7e" stroke="#ff7a7e" stroke-width="5"/>
+              <path d="M178 300q-8 12-6 24M302 300q8 12 6 24" stroke="#d9bd84" stroke-width="6"/>
+            </g>
+            <g class="m-happy">
+              <path d="M150 150q28-26 62-14M330 150q-28-26-62-14" stroke="#5d3f86" stroke-width="10"/>
+              <path d="M164 216q26-34 52 0M264 216q26-34 52 0" stroke="#1b1d2a" stroke-width="9"/>
+              <path d="M150 258q12 12 28 4M302 262q16 8 28-4" stroke="#ff9a9c" stroke-width="15"/>
+              <path d="M174 280q66 16 132 0-8 62-66 62t-66-62z" fill="#7a1822" stroke="#d22f3a" stroke-width="9"/>
+              <path d="M184 287q56 12 112 0l-5 16q-51 8-102 0z" fill="#fff"/><path d="M210 328q30-20 60 0-28 16-60 0z" fill="#ff7a7e"/>
+            </g>
+            <path d="M148 206q2-44 44-44 42 0 40 44-2 40-42 40-40 0-42-40zM248 206q-2-44 40-44 42 0 44 44-2 40-42 40-40 0-42-40zM232 200q8-8 16 0M148 196l-22-8M332 196l22-8" stroke="#ffd23f" stroke-width="13"/>
+          </g>
+          <g class="m-sad" filter="url(#mr)"><path d="M146 106q-34-2-32-30 4-26 34-22 12-34 52-30 24 2 34 20 26-18 54-2 14 8 16 22 38-4 40 20 0 22-32 22z" fill="#5b6277" stroke="#1b1d2a" stroke-width="5" stroke-linejoin="round"/><path d="M150 78q20-14 40-2M222 62q18-12 38 0" stroke="#8d94aa" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+          <path d="M92 300L190 50M118 344L240 34" stroke="#fff" stroke-width="16" opacity=".16"/>
+        </g>
+        <ellipse cx="240" cy="236" rx="183" ry="213" fill="none" stroke="#1b1d2a" stroke-width="6" filter="url(#mr)"/>
+      </svg>
+      <span class="mhint"><span class="m-sad">Торкнись, хай засміється</span><span class="m-happy">Отак краще</span></span>
+    </button>
     <div>
       <h2>Подивись на себе сумного. Ну смішно ж.</h2>
       <p>На фото це катастрофа: губи надуті, очі в підлогу, волосся живе своїм життям. На полотні це вже персонаж, якого хочеться обійняти.</p>
@@ -305,7 +355,7 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
 <section class="band more" id="read">
   <div class="wrap">
     <h2>Більше про портрети з фото</h2>
-    <div class="pcards"><a class="pcard" href="/portret-po-foto/"><img src="/assets/covers/portret.jpg" alt="Портрет по фото фарбами на полотні" width="600" height="450" loading="lazy"><span class="pc-t">Портрет по фото на замовлення</span><span class="pc-d">Живопис фарбами на полотні, від 1700 ₴, доставка по Україні.</span></a><a class="pcard" href="/sharzh-po-foto/"><img src="/assets/covers/sharzh.jpg" alt="Шарж пастеллю: дівчина та її гора" width="600" height="450" loading="lazy"><span class="pc-t">Шарж по фото на полотні</span><span class="pc-d">Добрий шарж, де смішні обставини, а не зовнішність.</span></a><a class="pcard" href="/blog/shcho-podaruvaty-druhu-yakomu-vazhko/"><img src="/assets/covers/podaruvaty.jpg" alt="Людина сміється, побачивши подарований портрет" width="600" height="450" loading="lazy"><span class="pc-t">Що подарувати другу, якому зараз важко</span><span class="pc-d">9 ідей без тиску і як подарувати делікатно.</span></a><a class="pcard" href="/blog/druk-chy-zhyvopys-portret-z-foto/"><img src="/assets/covers/druk.jpg" alt="Рука художника на тлі портрета фарбами" width="600" height="450" loading="lazy"><span class="pc-t">Друк на полотні чи живопис</span><span class="pc-d">У чому різниця і як не купити друк під виглядом картини.</span></a><!--uk-only--><a class="pcard" href="/portret-dlia-sebe/"><img src="/assets/covers/dlia-sebe.jpg" alt="Портрет фарбами, намальований із сумного селфі" width="600" height="450" loading="lazy"><span class="pc-t">Портрет для себе</span><span class="pc-d">Твоє найсумніше селфі стає картиною, з якої смішно.</span></a><a class="pcard" href="/blog/samoironiia/"><img src="/assets/covers/samoironiia.jpg" alt="Людина сміється зі свого портрета" width="600" height="450" loading="lazy"><span class="pc-t">Самоіронія: сміятися з себе й не ранити</span><span class="pc-d">Де жарт допомагає, а де б'є по собі.</span></a><a class="pcard" href="/smishnyi-podarunok/"><img src="/assets/covers/podarunok.jpg" alt="Людина сміється, побачивши свій смішний портрет" width="600" height="450" loading="lazy"><span class="pc-t">Смішний подарунок: портрет з фото</span><span class="pc-d">Для друга, подруги чи колеги з почуттям гумору. Від 1700 ₴.</span></a><a class="pcard" href="/blog/chomu-ya-pohano-vykhodzhu-na-foto/"><img src="/assets/covers/foto.jpg" alt="Невдале селфі зблизька" width="600" height="450" loading="lazy"><span class="pc-t">Чому я погано виходжу на фото</span><span class="pc-d">Винні відстань, дзеркало і мить.</span></a><!--/uk-only--></div>
+    <div class="pcards"><a class="pcard" href="/portret-po-foto/"><img src="/assets/covers/portret.jpg?v=20261226d" alt="Портрет по фото фарбами на полотні" width="600" height="450" loading="lazy"><span class="pc-t">Портрет по фото на замовлення</span><span class="pc-d">Живопис фарбами на полотні, від 1700 ₴, доставка по Україні.</span></a><a class="pcard" href="/sharzh-po-foto/"><img src="/assets/covers/sharzh.jpg?v=20261226d" alt="Шарж пастеллю: дівчина та її гора" width="600" height="450" loading="lazy"><span class="pc-t">Шарж по фото на полотні</span><span class="pc-d">Добрий шарж, де смішні обставини, а не зовнішність.</span></a><a class="pcard" href="/blog/shcho-podaruvaty-druhu-yakomu-vazhko/"><img src="/assets/covers/podaruvaty.jpg?v=20261226d" alt="Людина сміється, побачивши подарований портрет" width="600" height="450" loading="lazy"><span class="pc-t">Що подарувати другу, якому зараз важко</span><span class="pc-d">9 ідей без тиску і як подарувати делікатно.</span></a><a class="pcard" href="/blog/druk-chy-zhyvopys-portret-z-foto/"><img src="/assets/covers/druk.jpg?v=20261226d" alt="Рука художника на тлі портрета фарбами" width="600" height="450" loading="lazy"><span class="pc-t">Друк на полотні чи живопис</span><span class="pc-d">У чому різниця і як не купити друк під виглядом картини.</span></a><!--uk-only--><a class="pcard" href="/portret-dlia-sebe/"><img src="/assets/covers/dlia-sebe.jpg?v=20261226d" alt="Малюнок: у дзеркалі кисла пичка з хмаринкою" width="600" height="450" loading="lazy"><span class="pc-t">Портрет для себе</span><span class="pc-d">Твоє найсумніше селфі стає картиною, з якої смішно.</span></a><a class="pcard" href="/blog/samoironiia/"><img src="/assets/covers/samoironiia.jpg?v=20261226d" alt="Малюнок: у дзеркалі пичка, яка сміється" width="600" height="450" loading="lazy"><span class="pc-t">Самоіронія: сміятися з себе й не ранити</span><span class="pc-d">Де жарт допомагає, а де б'є по собі.</span></a><a class="pcard" href="/smishnyi-podarunok/"><img src="/assets/covers/podarunok.jpg?v=20261226d" alt="Половина сумного селфі і половина портрета з нього" width="600" height="450" loading="lazy"><span class="pc-t">Смішний подарунок: портрет з фото</span><span class="pc-d">Для друга, подруги чи колеги з почуттям гумору. Від 1700 ₴.</span></a><a class="pcard" href="/blog/chomu-ya-pohano-vykhodzhu-na-foto/"><img src="/assets/covers/foto.jpg?v=20261226d" alt="Невдале селфі зблизька" width="600" height="450" loading="lazy"><span class="pc-t">Чому я погано виходжу на фото</span><span class="pc-d">Винні відстань, дзеркало і мить.</span></a><!--/uk-only--></div>
   </div>
 </section>
 

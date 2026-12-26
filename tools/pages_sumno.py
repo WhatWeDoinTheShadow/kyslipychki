@@ -8,9 +8,9 @@ SMIKH = "/blog/koryst-smikhu/"
 FOTO = "/blog/chomu-ya-pohano-vykhodzhu-na-foto/"
 
 COVERS = {
-    SELF: ("/assets/covers/dlia-sebe.jpg", "Портрет фарбами, намальований із сумного селфі"),
-    IRON: ("/assets/covers/samoironiia.jpg", "Людина сміється зі свого портрета"),
-    SMIKH: ("/assets/covers/smikh.jpg", "Широка усмішка крізь бороду"),
+    SELF: ("/assets/covers/dlia-sebe.jpg", "Малюнок: у дзеркалі кисла пичка з хмаринкою"),
+    IRON: ("/assets/covers/samoironiia.jpg", "Малюнок: у дзеркалі пичка, яка сміється"),
+    SMIKH: ("/assets/covers/smikh.jpg", "Людина сміється, прикривши рот рукою"),
     FOTO: ("/assets/covers/foto.jpg", "Невдале селфі зблизька"),
 }
 CARDS = [

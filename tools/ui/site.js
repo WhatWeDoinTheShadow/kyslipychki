@@ -28,6 +28,10 @@ if ($('a[data-pswp-width]')) {
   lb.init();
 }
 
+// дзеркало: кисла пичка сміється від дотику
+const mirror = $('.mirror');
+if (mirror) mirror.addEventListener('click', () => mirror.setAttribute('aria-pressed', mirror.getAttribute('aria-pressed') !== 'true'));
+
 // згода на аналітику
 const cc = $('#cc');
 if (cc) {

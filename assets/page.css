@@ -145,7 +145,15 @@ footer{background:#1b1d2a;color:#fff6dc;padding:clamp(44px,6vw,72px) var(--gut) 
 
 /* ідея */
 .idea{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 72px;align-items:center}
-.idea img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%}
+.mirror{display:block;width:100%;max-width:380px;justify-self:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mirror svg{display:block;width:100%;height:auto;transform:rotate(-5deg);transition:transform .25s}
+.mirror:hover svg{transform:rotate(-2deg)}
+.mirror[aria-pressed=true] svg{transform:rotate(4deg)}
+.mirror .m-happy,.mirror[aria-pressed=true] .m-sad{opacity:0}
+.mirror[aria-pressed=true] .m-happy{opacity:1}
+.mirror .m-sad,.mirror .m-happy{transition:opacity .18s}
+.mhint{display:grid;margin-top:8px;font:700 27px/1.1 Caveat,cursive;text-align:center}
+.mhint span{grid-area:1/1}
 .idea h2{font-size:clamp(44px,5.6vw,76px)}
 .idea p{font-size:19px}
 
@@ -308,7 +316,7 @@ article li{margin-bottom:.55em}
 .work:nth-of-type(even)>:first-child{order:0}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sum{position:static}.sure{grid-template-columns:minmax(0,1fr);gap:28px}
-.idea img{max-width:230px}
+.mirror{max-width:260px}
 .hero .grid figure{max-width:230px}
 .hhome{gap:0}.hhome>div{display:contents}.hhome .duel{order:1;margin-top:28px;width:min(100%,400px)}.hhome .hfacts{order:2}
 }

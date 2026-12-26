@@ -56,6 +56,9 @@ COUNTRIES = {
 T = {}
 
 T["en"] = [
+    ('aria-label="Дзеркало з кислою пичкою. Натисни, і вона засміється"', 'aria-label="A mirror with a sour face in it. Press to make it laugh"'),
+    ('Торкнись, хай засміється', 'Tap to make it laugh'),
+    ('Отак краще', "That's better"),
     ('placeholder="Обожнює котів і каву, сміється з власних драм. ', 'placeholder="Loves cats and coffee, laughs at her own drama. '),
     ('<summary>Що з фото після замовлення?</summary>', '<summary>What happens to the photo?</summary>'),
     ('>Як це працює<',
@@ -68,8 +71,6 @@ T["en"] = [
      '</svg> funny portrait. In paint, on canvas.</h1>'),
     ('<figcaption>стало</figcaption>',
      '<figcaption>after</figcaption>'),
-    ('alt="Широка усмішка чоловіка з бородою крупним планом"',
-     'alt="Close-up of a bearded man\'s big smile"'),
     ('<h2>Це не принт і не файл. Це картина.</h2>',
      "<h2>It's not a print or a file. It's a painting.</h2>"),
     ("<li><b>Справжнє полотно</b>натягнуте на дерев'яний підрамник</li>",
@@ -267,6 +268,9 @@ T["en"] = [
 ]
 
 T["fr"] = [
+    ('aria-label="Дзеркало з кислою пичкою. Натисни, і вона засміється"', 'aria-label="Un miroir avec une mine boudeuse. Appuyez pour la faire rire"'),
+    ('Торкнись, хай засміється', 'Touchez pour la faire rire'),
+    ('Отак краще', "Voilà, c'est mieux"),
     ('placeholder="Обожнює котів і каву, сміється з власних драм. ', 'placeholder="Adore les chats et le café, rit de ses propres drames. '),
     ('<summary>Що з фото після замовлення?</summary>', '<summary>Que devient la photo ?</summary>'),
     ('>Як це працює<',
@@ -279,8 +283,6 @@ T["fr"] = [
      '</svg> portrait drôle. À la peinture, sur toile.</h1>'),
     ('<figcaption>стало</figcaption>',
      '<figcaption>après</figcaption>'),
-    ('alt="Широка усмішка чоловіка з бородою крупним планом"',
-     'alt="Grand sourire d\'un homme barbu en gros plan"'),
     ('<h2>Це не принт і не файл. Це картина.</h2>',
      "<h2>Ce n'est ni une impression ni un fichier. C'est un tableau.</h2>"),
     ("<li><b>Справжнє полотно</b>натягнуте на дерев'яний підрамник</li>",

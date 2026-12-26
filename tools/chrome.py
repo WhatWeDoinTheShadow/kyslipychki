@@ -7,7 +7,7 @@ BRAND = {"uk": "Кислі пички", **_B}
 HOME = {"uk": "/", "en": "/en/", "fr": "/fr/"}
 MAIL = "kyslipychki@gmail.com"
 ALT = {uk: {"uk": uk, "en": SLUGS["en"][uk], "fr": SLUGS["fr"][uk]} for uk in SLUGS["en"]}
-V = "20261226b"  # міняти, коли змінюються page.css або site.js
+V = "20261226d"  # міняти, коли змінюються page.css або site.js
 
 # Lucide, ліцензія ISC
 ICONS = {

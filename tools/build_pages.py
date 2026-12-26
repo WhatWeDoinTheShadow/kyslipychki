@@ -269,7 +269,7 @@ CARDS = [("/", "Сумна фотка = смішний портрет", "Як м
 
 def card(u, t, d):
     img, alt = cover(u)
-    return (f'<a class="pcard" href="{u}"><img src="{img}" alt="{alt}" width="600" height="450" loading="lazy">'
+    return (f'<a class="pcard" href="{u}"><img src="{img}?v={chrome.V}" alt="{alt}" width="600" height="450" loading="lazy">'
             f'<span class="pc-t">{t}</span><span class="pc-d">{d}</span></a>')
 
 
@@ -292,7 +292,7 @@ def more_links(exclude):
 
 
 def hero_cover(u):
-    return (f'<figure class="cover"><img src="{wide(u)}" alt="{cover(u)[1]}" width="1200" height="630" fetchpriority="high"></figure>')
+    return (f'<figure class="cover"><img src="{wide(u)}?v={chrome.V}" alt="{cover(u)[1]}" width="1200" height="630" fetchpriority="high"></figure>')
 
 
 pages = []
@@ -510,7 +510,7 @@ pages += _new
 # ---------- 5. Блог: список ----------
 BL = "/blog/"
 posts = new_posts + [(B1, t1, d1), (B2, t2, d2)]
-cards = "".join(f'<a class="post" href="{u}"><img src="{COVERS[u][0]}" alt="{COVERS[u][1]}" width="600" height="450" loading="lazy"><h2>{t}</h2><p>{d}</p></a>' for u, t, d in posts)
+cards = "".join(f'<a class="post" href="{u}"><img src="{COVERS[u][0]}?v={chrome.V}" alt="{COVERS[u][1]}" width="600" height="450" loading="lazy"><h2>{t}</h2><p>{d}</p></a>' for u, t, d in posts)
 body = f"""<main class="band"><div class="wrap">
   {crumbs_html([("Головна", "/"), ("Блог", BL)])}
   <h1>Блог Кислих пичок</h1>

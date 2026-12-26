@@ -21,16 +21,16 @@ VAZHKO, DRUK = "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/", "/blog/druk-chy-zh
 
 COVERS = {
     MASLOM: ("/assets/covers/maslom.jpg", "Портрет фарбами на полотні: видно мазки й фактуру"),
-    GIFT: ("/assets/covers/podarunok.jpg", "Людина сміється, побачивши свій смішний портрет"),
+    GIFT: ("/assets/covers/podarunok.jpg", "Половина сумного селфі і половина портрета з нього"),
     PYSHUT: ("/assets/covers/pyshut.jpg", "Рука художника біля портрета на полотні"),
     KARYK: ("/assets/covers/karykatura.jpg", "Дружній шарж пастеллю на полотні"),
     SLOVA: ("/assets/covers/slova.jpg", "Сумне селфі друга, якому потрібна підтримка"),
-    NASTRII: ("/assets/covers/nastrii.jpg", "Людина сміється під час відеодзвінка"),
-    ROZST: ("/assets/covers/rozstavannia.jpg", "Сумне фото подруги і портрет, який її розсмішив"),
+    NASTRII: ("/assets/covers/nastrii.jpg", "Малюнок: у дзеркалі пичка, яка сміється"),
+    ROZST: ("/assets/covers/rozstavannia.jpg", "Малюнок: у дзеркалі кисла пичка з хмаринкою"),
     VSEYE: ("/assets/covers/vse-ye.jpg", "Портрет фарбами як подарунок людині, в якої все є"),
     KOSHT: ("/assets/covers/tsina.jpg", "Портрет з фото, намальований фарбами"),
     POVIS: ("/assets/covers/povisyty.jpg", "Картина на підрамнику, готова висіти на стіні"),
-    VALENT: ("/assets/covers/valentyn.jpg", "Широка усмішка: реакція на подарунок з гумором"),
+    VALENT: ("/assets/covers/valentyn.jpg", "Половина сумного селфі і половина смішного портрета"),
 }
 
 # (адреса, заголовок картки, опис картки)
