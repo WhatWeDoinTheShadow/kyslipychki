@@ -4,8 +4,8 @@
 Запуск з кореня репо: python3 tools/build_i18n.py"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from i18n_home import T, META, SLUGS, BRAND, HELP, COUNTRIES, CURRENCIES, PRICES
-from i18n_privacy import PRIVACY
+from i18n_home import T, META, SLUGS, BRAND, COUNTRIES, CURRENCIES, PRICES
+import chrome
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -61,7 +61,7 @@ def js_block(lang):
                    errs=dict(missing_fields="Please check the name, email, phone and address.", missing_photo="Please add a photo.",
                              photo_too_big="The photo is too large, try another one or a screenshot.", too_fast="Your order has already been sent, please wait 30 seconds."),
                    neterr="Couldn't send. Check your connection and try again.", photoWord="photo", dropText="Click or drop a photo here",
-                   curLabel="Currency"),
+                   curLabel="Currency", **{"from": "from"}),
         "fr": dict(locale="fr-FR", sizes=[("sq", "Carré", "20×20 cm", ["Une personne, en buste", "Toile sur châssis"]),
                                           ("pt", "Portrait", "30×40 cm", ["La personne et des détails drôles autour", "Toile sur châssis"]),
                                           ("lg", "Grand portrait", "50×70 cm", ["Toute une scène avec décor", "Toile sur châssis"])],
@@ -75,7 +75,7 @@ def js_block(lang):
                    errs=dict(missing_fields="Vérifiez le prénom, l'e-mail, le téléphone et l'adresse.", missing_photo="Ajoutez une photo.",
                              photo_too_big="La photo est trop lourde, essayez-en une autre ou une capture d'écran.", too_fast="Commande déjà envoyée, patientez 30 secondes."),
                    neterr="Envoi impossible. Vérifiez votre connexion et réessayez.", photoWord="photo", dropText="Cliquez ou déposez une photo ici",
-                   curLabel="Devise"),
+                   curLabel="Devise", **{"from": "dès"}),
     }[lang]
     S = [{"id": i, "n": n, "sz": sz, "f": f} for i, n, sz, f in L["sizes"]]
     curs = CURRENCIES[lang]
@@ -89,7 +89,7 @@ try{{const saved=localStorage.getItem('kp_cur');if(saved&&CURS.includes(saved))C
   if(l.endsWith('-gb')||tz==='Europe/London')CUR='GBP';else if(tz.startsWith('Europe/')||/-(ie|de|fr|nl|es|it|at|be|fi|pt)$/.test(l))CUR='EUR';else CUR='USD';}}}}catch(e){{}}
 const S={json.dumps(S, ensure_ascii=False)};
 const T={json.dumps(L['tech'], ensure_ascii=False)};
-const L={json.dumps({k: L[k] for k in ('pick','nameF','nameM','forWho','gift','self','canvas','technique','rush','photo','nophoto','ship','shipV','miss','missP','missN','missE','missA','missT','noapi','sending','submit','done','neterr','photoWord','dropText','curLabel')}, ensure_ascii=False)};
+const L={json.dumps({k: L[k] for k in ('pick','nameF','nameM','forWho','gift','self','canvas','technique','rush','photo','nophoto','ship','shipV','miss','missP','missN','missE','missA','missT','noapi','sending','submit','done','neterr','photoWord','dropText','curLabel','from')}, ensure_ascii=False)};
 const ERR={json.dumps(L['errs'], ensure_ascii=False)};
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat(LOCALE,{{style:'currency',currency:CUR,maximumFractionDigits:0}}).format(n);
@@ -97,8 +97,8 @@ const price=id=>PR[CUR][id];
 function paintPrices(){{
   const chk=(document.querySelector('input[name=style]:checked')||{{}}).value||'pt';
   $('styles').innerHTML=S.map(s=>`<label class="opt"><input type="radio" name="style" value="${{s.id}}" ${{s.id==chk?'checked':''}}><b>${{s.n}}</b><small>${{s.sz}}</small><br><span class="price">${{fmt(price(s.id))}}</span></label>`).join('');
-  $('priceCards').innerHTML=S.map(s=>`<div class="card"><h3>${{s.n}}, ${{s.sz}}</h3><div class="tag">${{fmt(price(s.id))}}</div><ul>${{s.f.map(x=>`<li>${{x}}</li>`).join('')}}</ul><a class="btn ghost" href="#order" data-s="${{s.id}}">${{L.pick}}</a></div>`).join('');
-  document.querySelectorAll('.rushp').forEach(e=>e.textContent='+'+fmt(price('rush')));
+  $('priceCards').innerHTML=S.map(s=>`<div class="pcol p-${{s.id}}"><div class="pcanv"><img src="/assets/works/duel-paint.jpg" alt="" loading="lazy"></div><h3>${{s.n}}, ${{s.sz}}</h3><div class="tag">${{fmt(price(s.id))}}</div><p>${{s.f.join('. ')}}</p><a class="btn ghost" href="#order" data-s="${{s.id}}">${{L.pick}}</a></div>`).join('');
+  document.querySelectorAll('.rushp').forEach(e=>e.textContent='+'+fmt(price('rush')));document.querySelector('#hfrom b').textContent=L.from+' '+fmt(price('sq'));
   document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{{const i=f.querySelector(`input[name=style][value=${{a.dataset.s}}]`);if(i){{i.checked=true;render();}}}}));
   document.querySelectorAll('.cursw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===CUR));
 }}
@@ -186,16 +186,6 @@ f.addEventListener('submit',async e=>{{
 }});
 $('again').addEventListener('click',()=>{{f.reset();photoName='';photoFile=null;$('thumb').style.backgroundImage='';$('thumb').textContent=L.photoWord;$('fname').textContent=L.dropText;f.hidden=false;$('done').hidden=true;paintPrices();render();}});
 render();
-const mq=matchMedia('(min-width:900px)');
-const faqs=[...document.querySelectorAll('.faqs details')];
-function faqMode(){{if(mq.matches)faqs.forEach(d=>d.open=true);}}
-faqMode();mq.addEventListener('change',faqMode);
-faqs.forEach(d=>d.addEventListener('toggle',()=>{{if(mq.matches&&!d.open)d.open=true;}}));
-const pp=$('pp');
-function route(){{const on=location.hash==='#privacy';pp.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';if(on)pp.scrollTop=0;}}
-window.addEventListener('hashchange',route);route();
-pp.addEventListener('click',e=>{{if(e.target===pp)location.hash='top';}});
-document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&pp.classList.contains('on'))location.hash='top';}});
 }}
 """
     return js
@@ -210,7 +200,7 @@ def address_row(lang):
                "Téléphone du destinataire", "+33 6 12 34 56 78")
     opts = "".join(f'<option>{c}</option>' for c in COUNTRIES[lang])
     return (f'<div class="row2">\n          <div><label class="t" for="country">{lab[0]}</label><select id="country"><option value="">{lab[1]}</option>{opts}</select></div>\n'
-            f'          <div><label class="t" for="phone">{lab[4]}</label><input type="text" id="phone" inputmode="tel" placeholder="{lab[5]}"></div>\n        </div>\n'
+            f'          <div><label class="t" for="phone">{lab[4]}</label><input type="tel" id="phone" autocomplete="tel" placeholder="{lab[5]}"></div>\n        </div>\n'
             f'        <div><label class="t" for="city">{lab[2]}</label><input type="text" id="city" autocomplete="street-address" placeholder="{lab[3]}"></div>')
 
 
@@ -220,9 +210,6 @@ def ld(lang, faq_pairs):
     cur = CURRENCIES[lang][0]
     offers = [{"@type": "AggregateOffer", "priceCurrency": c, "lowPrice": PRICES[c]["sq"], "highPrice": PRICES[c]["lg"],
                "offerCount": 3, "availability": "https://schema.org/InStock"} for c in CURRENCIES[lang]]
-    menu = {"en": [("#idea", "Idea"), ("#how", "How it works"), ("#prices", "Prices"), ("#faq", "FAQ")],
-            "fr": [("#idea", "L'idée"), ("#how", "Comment ça marche"), ("#prices", "Prix"), ("#faq", "Questions")]}[lang]
-    pages = [(SLUGS[lang][k], k) for k in ("/portret-po-foto/", "/sharzh-po-foto/", "/blog/")]
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "/#org", "name": brand, "alternateName": ["Кислі пички", "Kysli Pychky"],
          "url": url, "logo": f"{SITE}/assets/logo-{lang}.svg", "email": "kyslipychki@gmail.com",
@@ -233,7 +220,7 @@ def ld(lang, faq_pairs):
         {"@type": "Product", "name": m["og_title"].split(" — ")[0], "description": m["desc"], "image": [f"{SITE}/og-{lang}.jpg", SITE + "/after.jpg"],
          "brand": {"@type": "Brand", "name": brand}, "url": url, "offers": offers if len(offers) > 1 else offers[0]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_pairs]},
-        {"@type": "SiteNavigationElement", "name": [n for _, n in menu], "url": [url + h for h, _ in menu]},
+        {"@type": "SiteNavigationElement", "name": [n for _, n in chrome.menu_list(lang)], "url": [SITE + h for h, _ in chrome.menu_list(lang)]},
     ]}
 
 
@@ -252,10 +239,15 @@ def build(lang):
     s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{m["og_desc"]}">', s, count=1)
     s = re.sub(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{m["og_alt"]}">', s, count=1)
     s = s.replace(f'content="{SITE}/og.jpg"', f'content="{SITE}/og-{lang}.jpg"')
-    # лого в символі
-    s = re.sub(r'(<symbol id="logo"[\s\S]*?)<path fill="currentColor" d="M1[^"]*"/>', lambda mm: mm.group(1) + f'<path fill="currentColor" d="{wordmark(BRAND[lang])}"/>', s, count=1)
+    # шапка, підвал, стилі: з chrome.py
+    for t, v in (("nav", chrome.nav(lang, "/")), ("foot", chrome.footer(lang)), ("ui", chrome.head(lang))):
+        s = re.sub(f"<!--{t}-->.*?<!--/{t}-->", lambda mm: v, s, flags=re.S)
+    # посилання на суто українські сторінки
+    s = re.sub(r'<a class="whor" href="[^"]*">(.*?)</a>', r'<div class="whor">\1</div>', s, flags=re.S)
     # тексти
     for a, b in sorted(T[lang], key=lambda p: -len(p[0])):
+        if a not in s and any(a in k for k, _ in T[lang] if k != a):
+            continue  # вже перекладено довшою парою
         s = rep(s, a, b, lang)
     # посилання на внутрішні сторінки
     for uk, loc in sorted(SLUGS[lang].items(), key=lambda kv: -len(kv[0])):
@@ -271,15 +263,6 @@ def build(lang):
     s = rep(s, '<span class="price">+666 ₴</span></label>', '<span class="price rushp"></span></label>', lang)
     s = rep(s, '<span id="tot">0 ₴</span></div>', '<span id="tot"></span></div>\n        <div class="cursw" role="group"></div>', lang)
     s = rep(s, '<div class="prices" id="priceCards"></div>', '<div class="cursw" role="group"></div>\n    <div class="prices" id="priceCards"></div>', lang)
-    s = s.replace('.cc{position:fixed;', '.cursw{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;margin:10px 0}.cursw:empty{display:none}.cursw button{font:800 13px Nunito,sans-serif;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.cursw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}\nselect{width:100%;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;min-height:48px}\n.cc{position:fixed;', 1)
-    # гаряча лінія
-    i = s.index('<div class="help">')
-    j = s.index("</div>\n  </div>\n</section>", i)
-    s = s[:i] + HELP[lang] + s[j + len("</div>"):]
-    # політика
-    i = s.index('<div class="pptop">')
-    j = s.index("</div>\n</div>", i)
-    s = s[:i] + PRIVACY[lang] + s[j:]
     # головний скрипт
     i = s.index("<script>\n{\nconst S=[")
     j = s.index("}\n\n/* відгуки")
@@ -296,7 +279,7 @@ def build(lang):
     s = rep(s, "toLocaleDateString('uk-UA'", f"toLocaleDateString({rv[5]}", lang)
     # schema
     faq_pairs = [(re.sub(r"<[^>]+>", "", q), re.sub(r"<[^>]+>", "", a)) for q, a in
-                 re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", s)]
+                 re.findall(r'<details class="q"[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', s)]
     i = s.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
     j = s.index("</script>", i)
     s = s[:i] + json.dumps(ld(lang, faq_pairs), ensure_ascii=False) + s[j:]

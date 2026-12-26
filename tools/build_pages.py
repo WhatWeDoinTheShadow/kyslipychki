@@ -11,6 +11,7 @@ ORDER = "/#order"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n_home import SLUGS, BRAND as BRAND_I18N, PRICES as PRICES_INTL
 import pages_uk
+import chrome
 
 LANG = "uk"
 GA = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXWSKHWM"></script>
@@ -25,22 +26,16 @@ UI = {
   "uk": dict(menu=[("/", "Головна"), ("/#how", "Як це працює"), ("/#prices", "Ціни"), ("/portret-po-foto/", "Портрет по фото"),
                    ("/sharzh-po-foto/", "Шарж по фото"), ("/portret-maslom-po-foto/", "Портрет олією"),
                    ("/portret-dlia-sebe/", "Портрет для себе"), ("/smishnyi-podarunok/", "Смішний подарунок"),
-                   ("/sumno/", "Сумно?"), ("/blog/", "Блог"), ("/#faq", "Питання")],
+                   ("/blog/", "Блог"), ("/#faq", "Питання")],
              foot=[("/portret-dlia-sebe/", "Портрет для себе"), ("/portret-maslom-po-foto/", "Портрет олією"), ("/smishnyi-podarunok/", "Смішний подарунок")],
-             top=[("/portret-po-foto/", "Портрет по фото"), ("/sharzh-po-foto/", "Шарж по фото"), ("/sumno/", "Сумно?"), ("/blog/", "Блог")],
+             top=[("/portret-po-foto/", "Портрет по фото"), ("/sharzh-po-foto/", "Шарж по фото"), ("/blog/", "Блог")],
              main_menu="Головне меню", home_aria="Кислі пички, на головну", order="Замовити", order_portrait="Замовити портрет",
              burger="Меню", tagline="Портрети фарбами на полотні для тих, кому зараз сумно.", privacy="Політика конфіденційності",
              made="Сайт розроблено", more="Читати далі", blog_list="Статті блогу", stretched="полотно на підрамнику",
              cta="Надішли фото, художник намалює портрет фарбами на полотні.",
              price_note="Терміново за 48 годин: +666 ₴. Доставка Новою поштою за тарифами перевізника.",
              cookie="Ми використовуємо Google Analytics, щоб розуміти, звідки приходять люди і що їм цікаво. Без твоєї згоди аналітика не вмикається.",
-             cookie_more="Детальніше", allow="Дозволити", deny="Лише необхідні",
-             help="""<div class="help">
-  <b>Якщо людина говорить, що не хоче жити, спершу не подарунок, а розмова з тими, хто вміє допомагати.</b>
-  «Людина в біді», цілодобово, безкоштовно й анонімно:
-  <div class="num"><a href="tel:0800210160">0 800 210 160</a></div>
-  Ще одна цілодобова лінія, Українського ветеранського фонду: <a href="tel:0800332029">0 800 33 20 29</a>. Актуальний перелік: <a href="https://howareu.com/hot-lines" rel="noopener">howareu.com</a>. Якщо є загроза життю просто зараз, телефонуй 112 або 103.
-</div>"""),
+             cookie_more="Детальніше", allow="Дозволити", deny="Лише необхідні"),
   "en": dict(menu=[("/en/", "Home"), ("/en/#how", "How it works"), ("/en/#prices", "Prices"), ("/en/portrait-from-photo/", "Portrait from photo"),
                    ("/en/caricature-from-photo/", "Caricature from photo"), ("/en/blog/", "Blog"), ("/en/#faq", "FAQ")],
              top=[("/en/portrait-from-photo/", "Portrait from photo"), ("/en/caricature-from-photo/", "Caricature"), ("/en/blog/", "Blog")],
@@ -50,13 +45,7 @@ UI = {
              cta="Send a photo and an artist will paint the portrait on canvas.",
              price_note="Rush, in 48 hours: +$22 / +£16 / +€19. Shipping from Ukraine with Nova Post is quoted for your country before you pay.",
              cookie="We use Google Analytics to understand where visitors come from and what they find useful. It stays off unless you agree.",
-             cookie_more="Learn more", allow="Allow", deny="Essential only",
-             help="""<div class="help">
-  <b>If someone talks about not wanting to live, a gift comes second. First, talk to people who know how to help.</b>
-  Free, confidential, 24/7: UK and Ireland, Samaritans
-  <div class="num">116 123</div>
-  USA and Canada: call or text 988. Anywhere else: <a href="https://findahelpline.com">findahelpline.com</a>.
-</div>"""),
+             cookie_more="Learn more", allow="Allow", deny="Essential only"),
   "fr": dict(menu=[("/fr/", "Accueil"), ("/fr/#how", "Comment ça marche"), ("/fr/#prices", "Prix"), ("/fr/portrait-photo-peinture/", "Portrait d'après photo"),
                    ("/fr/caricature-photo/", "Caricature d'après photo"), ("/fr/blog/", "Blog"), ("/fr/#faq", "Questions")],
              top=[("/fr/portrait-photo-peinture/", "Portrait d'après photo"), ("/fr/caricature-photo/", "Caricature"), ("/fr/blog/", "Blog")],
@@ -66,13 +55,7 @@ UI = {
              cta="Envoyez une photo, un artiste peindra le portrait sur toile.",
              price_note="Express en 48 heures : +19 €. La livraison depuis l'Ukraine avec Nova Post est chiffrée pour votre pays avant le paiement.",
              cookie="Nous utilisons Google Analytics pour comprendre d'où viennent les visiteurs et ce qui les intéresse. Rien n'est activé sans votre accord.",
-             cookie_more="En savoir plus", allow="Accepter", deny="Refuser",
-             help="""<div class="help">
-  <b>Si la personne dit ne plus vouloir vivre, le cadeau attendra. Parlez d'abord à ceux qui savent aider.</b>
-  Gratuit, 24 h/24 : France
-  <div class="num">3114</div>
-  Belgique : 0800 32 123 · Suisse : 143 · Canada : 988. Ailleurs : <a href="https://findahelpline.com/fr-FR">findahelpline.com</a>.
-</div>"""),
+             cookie_more="En savoir plus", allow="Accepter", deny="Refuser"),
 }
 SIZES_I18N = {"uk": [("sq", "Квадрат", "20×20 см"), ("pt", "Портрет", "30×40 см"), ("lg", "Великий портрет", "50×70 см")],
               "en": [("sq", "Square", "20×20 cm"), ("pt", "Portrait", "30×40 cm"), ("lg", "Large portrait", "50×70 cm")],
@@ -101,28 +84,10 @@ def fmt_price(sid):
 
 
 def nav():
-    ui = UI[LANG]
-    links = "".join(f'<a href="{a}">{t}</a>' for a, t in ui["menu"])
-    top = "".join(f'\n  <a class="l" href="{a}">{t}</a>' for a, t in ui["top"])
-    return f"""<nav aria-label="{ui['main_menu']}">
-  <a class="logo" href="{HOME[LANG]}" aria-label="{ui['home_aria']}"><img src="{logo_src()}" alt="{BRAND[LANG]}" width="160" height="48"></a>{top}
-  {langs_html()}
-  <a class="btn" href="{order_link()}">{ui['order']}</a>
-  <button class="burger" type="button" aria-label="{ui['burger']}" aria-expanded="false" aria-controls="menu"><span></span></button>
-  <div class="menu" id="menu">{links}{langs_html(mobile=True)}</div>
-</nav>
-<script>(()=>{{const b=document.querySelector('.burger'),m=document.getElementById('menu');b.onclick=()=>{{const on=m.classList.toggle('on');b.setAttribute('aria-expanded',on);}};m.onclick=e=>{{if(e.target.tagName==='A'){{m.classList.remove('on');b.setAttribute('aria-expanded',false);}}}};}})();</script>"""
+    return chrome.nav(LANG, CUR_KEY)
 
 
 CUR_KEY = "/"
-
-
-def langs_html(mobile=False):
-    alts = ALT.get(CUR_KEY, HOME)
-    names = {"uk": ("UA", "Українська"), "en": ("EN", "English"), "fr": ("FR", "Français")}
-    a = "".join(f'<a href="{alts[l]}" lang="{l}" hreflang="{l}"{" aria-current=\"true\"" if l == LANG else ""}>{names[l][1 if mobile else 0]}</a>'
-                for l in ("uk", "en", "fr"))
-    return f'<span class="{"mlangs" if mobile else "langs"}">{a}</span>'
 
 
 def logo_src():
@@ -130,30 +95,7 @@ def logo_src():
 
 
 def footer():
-    ui = UI[LANG]
-    top = "".join(f'\n    <a href="{a}">{t}</a>' for a, t in ui["top"] + ui.get("foot", []))
-    return f"""<footer class="band">
-  <div>
-    <a class="logo" href="{HOME[LANG]}" aria-label="{BRAND[LANG]}"><img src="{logo_src()}" alt="{BRAND[LANG]}" width="186" height="56"></a>
-    <span>{ui['tagline']}</span>
-  </div>
-  <div class="flinks">{top}
-    <a href="{HOME[LANG]}#privacy">{ui['privacy']}</a>
-    <span>{ui['made']} <a href="https://webrarium.com" target="_blank" rel="noopener">Webrarium</a></span>
-  </div>
-  <a class="btn" href="{order_link()}">{ui['order']}</a>
-</footer>
-<div class="cc" id="cc" hidden role="region" aria-label="Cookies">
-  <p>{ui['cookie']} <a href="{HOME[LANG]}#privacy">{ui['cookie_more']}</a></p>
-  <div class="row"><button class="btn" type="button" id="ccY">{ui['allow']}</button><button class="btn ghost" type="button" id="ccN">{ui['deny']}</button></div>
-</div>
-<script>(()=>{{const c=document.getElementById('cc');let v=null;try{{v=localStorage.getItem('kp_consent')}}catch(e){{}}
-if(!v)c.hidden=false;const set=x=>{{try{{localStorage.setItem('kp_consent',x)}}catch(e){{}}c.hidden=true;if(x==='yes')gtag('consent','update',{{analytics_storage:'granted'}});}};
-document.getElementById('ccY').onclick=()=>set('yes');document.getElementById('ccN').onclick=()=>set('no');}})();</script>"""
-
-
-def help_block():
-    return UI[LANG]["help"]
+    return chrome.footer(LANG)
 
 
 def price_cards(note=True):
@@ -185,7 +127,7 @@ def crumbs_ld(items):
 
 def crumbs_html(items):
     parts = [f'<a href="{u}">{n}</a>' for n, u in items[:-1]] + [items[-1][0]]
-    return '<div class="crumbs">' + " → ".join(parts) + "</div>"
+    return '<div class="crumbs">' + " / ".join(parts) + "</div>"
 
 
 def offer_ld(name, desc, url):
@@ -212,7 +154,7 @@ def page(path, title, desc, body, graph, og_type="website", image=None):
     graph = graph + [{"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": LANG,
                       "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + image, "width": 1200, "height": 630},
                       "isPartOf": {"@type": "WebSite", "url": SITE + HOME[LANG], "name": BRAND[LANG]}},
-                     {"@type": "SiteNavigationElement", "name": [t for _, t in UI[LANG]["menu"]], "url": [SITE + a for a, _ in UI[LANG]["menu"]]}]
+                     {"@type": "SiteNavigationElement", "name": [t for _, t in chrome.menu_list(LANG)], "url": [SITE + a for a, _ in chrome.menu_list(LANG)]}]
     if CUR_KEY in COVERS or CUR_KEY == "/blog/":
         items = more_items(path) if CUR_KEY != "/blog/" else [c for c in cards_list() if REV.get(c[0], c[0]).startswith("/blog/")]
         graph.append(cards_ld(items, UI[LANG]["more"] if CUR_KEY != "/blog/" else UI[LANG]["blog_list"]))
@@ -255,10 +197,7 @@ def page(path, title, desc, body, graph, og_type="website", image=None):
 gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});
 try{{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{{analytics_storage:'granted'}});}}catch(e){{}}</script>
 {GA}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/page.css">
+{chrome.head(LANG)}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -277,7 +216,7 @@ try{{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{{ana
 COVERS = {
     "/": ("/assets/covers/home.jpg", "Сумне фото, портрет фарбами і сміх людини, якій його подарували"),
     "/portret-po-foto/": ("/assets/covers/portret.jpg", "Портрет по фото фарбами на полотні"),
-    "/sharzh-po-foto/": ("/assets/covers/sharzh.jpg", "Шарж пастеллю: дівчина та її гора депресії"),
+    "/sharzh-po-foto/": ("/assets/covers/sharzh.jpg", "Шарж пастеллю: дівчина та її гора"),
     "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": ("/assets/covers/podaruvaty.jpg", "Людина сміється, побачивши подарований портрет"),
     "/blog/druk-chy-zhyvopys-portret-z-foto/": ("/assets/covers/druk.jpg", "Рука художника на тлі портрета фарбами"),
 }
@@ -286,10 +225,10 @@ WIDE = {k: v[0].replace(".jpg", "-wide.jpg") for k, v in COVERS.items() if k != 
 WIDE["/"] = "/og.jpg"
 COVER_ALT = {
     "en": {"/": "A sad photo, a painted portrait and the laugh of the person who received it", "/portret-po-foto/": "Portrait painted on canvas from a photo",
-           "/sharzh-po-foto/": "Pastel caricature: a girl and her mountain of depression", "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": "Laughing after seeing the portrait they were given",
+           "/sharzh-po-foto/": "Pastel caricature: a girl and her mountain", "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": "Laughing after seeing the portrait they were given",
            "/blog/druk-chy-zhyvopys-portret-z-foto/": "The artist's hand against a painted portrait"},
     "fr": {"/": "Une photo triste, un portrait peint et le rire de la personne qui l'a reçu", "/portret-po-foto/": "Portrait peint sur toile d'après une photo",
-           "/sharzh-po-foto/": "Caricature au pastel : une jeune femme et sa montagne de déprime", "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": "Fou rire en découvrant le portrait offert",
+           "/sharzh-po-foto/": "Caricature au pastel : une jeune femme et sa montagne", "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/": "Fou rire en découvrant le portrait offert",
            "/blog/druk-chy-zhyvopys-portret-z-foto/": "La main de l'artiste devant un portrait peint"}}
 CARDS_I18N = {
     "en": [("/", "Sad photo = funny portrait", "How we turn a sad photo into a warm, funny painting."),
@@ -386,7 +325,7 @@ body = f"""<header class="hero band"><div class="wrap grid">
 
   <h2>Як замовити портрет з фото</h2>
   <ol>
-    <li><b>Завантаж фото</b> у форму на сайті і напиши пару слів про людину: що любить, що зараз її гнітить, чого точно не торкатися.</li>
+    <li><b>Завантаж фото</b> у форму на сайті і напиши пару слів про людину: що любить, з чого сміється, чого точно не торкатися.</li>
     <li><b>Обери розмір і техніку.</b> Ціна залежить лише від розміру.</li>
     <li><b>Художник малює</b> 3–5 днів, або 48 годин у терміновому режимі.</li>
     <li><b>Отримуєш картину</b> Новою поштою, на підрамнику, готову повісити на стіну.</li>
@@ -438,7 +377,7 @@ body = f"""<header class="hero band"><div class="wrap grid">
     <li><b>Художник придумує сюжет</b> із цих деталей і малює його фарбами на полотні: олією, акрилом або пастеллю.</li>
     <li><b>Картина приїжджає</b> Новою поштою на підрамнику, готова висіти на стіні. Зазвичай за 3–5 днів, терміново за 48 годин.</li>
   </ol>
-  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Шарж фарбами на полотні: дівчина і її гора депресії" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
+  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Шарж фарбами на полотні: дівчина і її гора" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
 
   <h2>Ціни на шарж</h2>
   {price_cards()}
@@ -465,20 +404,19 @@ pages.append(page(S, "Шарж по фото на замовлення, на п�
 # ---------- 3. Блог: що подарувати ----------
 B1 = "/blog/shcho-podaruvaty-druhu-yakomu-vazhko/"
 t1 = "Що подарувати другу, якому зараз важко: 9 ідей без тиску"
-d1 = "Як підтримати подарунком друга, у якого депресія чи важкий період: 9 ідей, що дарувати не варто і як подарувати делікатно."
+d1 = "Що подарувати другу, коли в нього кислий період: 9 ідей, чого краще не дарувати і як вручити, щоб не було ніяково."
 body = f"""<main class="band"><article class="narrow">
   {crumbs_html([("Головна", "/"), ("Блог", "/blog/"), ("Що подарувати другу, якому важко", B1)])}
   <h1>{t1}</h1>
   <p class="meta">26 листопада 2026 · 6 хвилин читання</p>
   {hero_cover(B1)}
   <p>Коли другу погано, хочеться щось зробити, але незрозуміло що. Слова звучать фальшиво, порада «тримайся» не допомагає, а великий жест може налякати. Подарунок тут працює як записка без слів: «я про тебе думаю, нічого від тебе не чекаю». Головне, щоб він не вимагав від людини сил, яких у неї зараз немає.</p>
-  <p>Ми не психологи. Ця добірка про турботу, а не про лікування. Депресія лікується у фахівців, а подарунок лише нагадує людині, що вона не сама.</p>
 
   <h2>9 ідей подарунка для друга, якому зараз важко</h2>
   <h3>1. Їжа, яку не треба готувати</h3>
   <p>Коли немає сил, першим зникає нормальна їжа. Доставка улюбленої страви, суп у контейнерах на кілька днів чи сертифікат у кафе біля дому знімають одну щоденну задачу.</p>
   <h3>2. Допомога з побутом</h3>
-  <p>Оплачене прибирання, прання чи просто «я прийду в суботу і помию посуд». Це звучить буденно, але гора немитого посуду для людини в депресії буває справжньою горою.</p>
+  <p>Оплачене прибирання, прання чи просто «я прийду в суботу і помию посуд». Це звучить буденно, але гора немитого посуду іноді здається Говерлою.</p>
   <h3>3. Щось м'яке і тепле</h3>
   <p>Плед, теплі шкарпетки, худі на розмір більше. Речі, в які можна загорнутися, дають відчуття безпеки без жодних зусиль.</p>
   <h3>4. Записка або лист від руки</h3>
@@ -491,15 +429,14 @@ body = f"""<main class="band"><article class="narrow">
   <p>Читати складно, коли важко зосередитися. Слухати можна лежачи, і для цього не треба сил.</p>
   <h3>8. Картина, яка змушує усміхнутися</h3>
   <p>Ми самі робимо такі подарунки, тож скажемо чесно, навіщо вони. Сумне фото друга художник перетворює на <a href="/sharzh-po-foto/">добрий шарж фарбами на полотні</a>: смішними стають обставини, а не людина. Картина лишається на стіні й тихо нагадує, що хтось бачить, як тобі, і сміється разом з тобою, а не з тебе. Як це виглядає, <a href="/">показуємо на головній</a>.</p>
-  <h3>9. Оплачена консультація фахівця, але лише за згодою</h3>
-  <p>Якщо друг сам говорив, що хоче піти до психолога, але відкладає через гроші, допомога з оплатою може бути найціннішим подарунком. Не дарувати сюрпризом і не наполягати.</p>
+  <h3>9. Дурнувата спільна справа</h3>
+  <p>Пазл на тисячу котів, караоке вдома, нічний похід по найдивніший смак морозива. Не «розвіятися», а просто зробити разом щось безглузде. Такі вечори потім згадують довше за дорогі подарунки.</p>
 
   <h2>Чого краще не дарувати</h2>
   <ul>
     <li><b>Книжки «як стати щасливим»</b> і мотиваційні постери. Вони звучать як докір.</li>
     <li><b>Абонемент у спортзал</b> з натяком «тобі треба рухатися». Це ще один обов'язок, який людина не виконає і за який картатиме себе.</li>
     <li><b>Великі сюрпризи і вечірки.</b> Увага натовпу буває виснажливою.</li>
-    <li><b>Алкоголь.</b> Він погіршує стан і погано поєднується з ліками.</li>
   </ul>
 
   <h2>Як подарувати делікатно</h2>
@@ -509,7 +446,6 @@ body = f"""<main class="band"><article class="narrow">
     <li><b>Наодинці.</b> Не при всіх, щоб людина могла реагувати так, як їй зараз вдається.</li>
     <li><b>І потім залишайся поруч.</b> Подарунок відкриває розмову, але не замінює її.</li>
   </ul>
-  {help_block()}
   {cta("Хочеш подарувати другу картину, на яку не можна дивитися без усмішки?")}
 </article></main>
 {more_links(B1)}"""
@@ -578,19 +514,21 @@ cards = "".join(f'<a class="post" href="{u}"><img src="{COVERS[u][0]}" alt="{COV
 body = f"""<main class="band"><div class="wrap">
   {crumbs_html([("Головна", "/"), ("Блог", BL)])}
   <h1>Блог Кислих пичок</h1>
-  <p>Про сум і маленькі кроки, про те, як сміятися з себе, про подарунки й живопис. Якщо погано просто зараз, почни з <a href="/sumno/">рубрики «Сумно?»</a>.</p>
+  <p>Про те, як сміятися з себе, про смішні подарунки, шаржі й живопис.</p>
   <div class="posts">{cards}</div>
 </div></main>"""
-pages.append(page(BL, "Блог про сум, сміх із себе й портрети — Кислі пички",
-    "Що робити, коли сумно, як сміятися з себе, як підтримати друга, що подарувати, скільки коштує портрет з фото.",
+pages.append(page(BL, "Блог про сміх із себе, подарунки й портрети — Кислі пички",
+    "Як сміятися з себе, чому ми погано виходимо на фото, що подарувати другу і скільки коштує портрет з фото.",
     body, [{"@type": "Blog", "name": "Блог Кислих пичок", "url": SITE + BL, "inLanguage": "uk",
             "blogPost": [{"@type": "BlogPosting", "headline": t, "url": SITE + u} for u, t, d in posts]},
            crumbs_ld([("Головна", "/"), ("Блог", BL)])]))
 
 # ---------- англійська і французька ----------
-import pages_i18n
+import pages_i18n, pages_trust
 for _l in ("en", "fr"):
     pages += pages_i18n.build(_l, sys.modules[__name__])
+for _l in ("uk", "en", "fr"):
+    pages += pages_trust.build(_l, sys.modules[__name__])
 LANG = "uk"
 
 # ---------- sitemap з hreflang ----------
@@ -629,14 +567,21 @@ _ip = os.path.join(REPO, "index.html")
 _i = open(_ip).read()
 _cards = [c for c in more_items("/")]
 import re as _re
-_i = _re.sub(r'(<section class="band" id="read">.*?<div class="pcards">).*?(</div>\s*</div>\s*</section>)',
+_i = _re.sub(r'(<section class="band more" id="read">.*?<div class="pcards">).*?(</div>\s*</div>\s*</section>)',
              lambda m: m.group(1) + "".join(card(*c) for c in _cards[:4]) + "<!--uk-only-->" + "".join(card(*c) for c in _cards[4:]) + "<!--/uk-only-->" + m.group(2), _i, count=1, flags=_re.S)
+for _t, _v in (("nav", chrome.nav("uk", "/")), ("foot", chrome.footer("uk")), ("ui", chrome.head("uk"))):
+    _i = _re.sub(f"<!--{_t}-->.*?<!--/{_t}-->", lambda m: f"<!--{_t}-->{_v}<!--/{_t}-->", _i, flags=_re.S)
+_faq = _re.findall(r'<details class="q"[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', _i)
 _a = _i.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
 _b = _i.index("</script>", _a)
 _ld = json.loads(_i[_a:_b])
 for _g in _ld["@graph"]:
     if _g["@type"] == "ItemList":
         _g["itemListElement"] = cards_ld(_cards, _g["name"])["itemListElement"]
+    if _g["@type"] == "FAQPage":
+        _g["mainEntity"] = faq_ld(_faq)["mainEntity"]
+    if _g["@type"] == "SiteNavigationElement":
+        _g["name"], _g["url"] = [t for _, t in chrome.menu_list("uk")], [SITE + a for a, _ in chrome.menu_list("uk")]
 _i = _i[:_a] + json.dumps(_ld, ensure_ascii=False) + _i[_b:]
 open(_ip, "w").write(_i)
 print("\n".join(pages))

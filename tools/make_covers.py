@@ -9,12 +9,8 @@ C = [  # назва, текст, фото, (зсув кропа по верти�
     ("slova", "Що сказати,\nколи другу погано", "before.jpg", .5, LILAC), ("nastrii", "Як підняти\nнастрій", "laugh.jpg", .6, POP),
     ("rozstavannia", "Після\nрозставання", "before.jpg", .5, RAIN), ("vse-ye", "Людині,\nв якої все є", "gift.jpg", .45, POP),
     ("tsina", "Скільки коштує\nпортрет з фото", "after.jpg", .1, SUN), ("povisyty", "Як повісити\nкартину", "after.jpg", .3, POP),
-    ("valentyn", "14 лютого\nз гумором", "smile.jpg", .3, SUN),
-    ("sumno", "Сумно?\nМаленькі кроки", "before.jpg", .5, SUN), ("dlia-sebe", "Портрет\nдля себе", "after.jpg", .1, POP),
-    ("kroky", "Що робити,\nколи сумно", "before.jpg", .5, POP), ("syly", "Немає сил\nні на що", "gift.jpg", .45, LILAC),
-    ("depresiia", "Допомогти собі\nпри депресії", "gift.jpg", .45, RAIN), ("samoironiia", "Самоіронія", "laugh.jpg", .6, RAIN),
-    ("smikh", "Користь сміху", "smile.jpg", .3, LILAC), ("foto", "Чому я погано\nвиходжу на фото", "before.jpg", .5, SUN),
-    ("shchodennyk", "Щоденник\nемоцій", "hands.jpg", .3, SUN)]
+    ("valentyn", "14 лютого\nз гумором", "smile.jpg", .3, SUN), ("dlia-sebe", "Портрет\nдля себе", "after.jpg", .1, POP), ("samoironiia", "Самоіронія", "laugh.jpg", .6, RAIN),
+    ("smikh", "Користь сміху", "smile.jpg", .3, LILAC), ("foto", "Чому я погано\nвиходжу на фото", "before.jpg", .5, SUN)]
 
 
 def frame(src, w, h, y, angle):

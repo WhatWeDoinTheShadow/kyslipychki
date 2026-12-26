@@ -46,7 +46,7 @@ def EN(H):
 
   <h2>How to order a portrait from a photo</h2>
   <ol>
-    <li><b>Upload the photo</b> in the order form and write a few words about the person: what they love, what's weighing on them, what is off-limits.</li>
+    <li><b>Upload the photo</b> in the order form and write a few words about the person: what they love, what makes them laugh, what is off-limits.</li>
     <li><b>Choose the size and technique.</b> The price depends only on the size.</li>
     <li><b>The artist paints</b> for 3–5 days, or 48 hours with rush.</li>
     <li><b>We email you the shipping quote</b>, you pay, and the painting travels to you on its stretcher, ready to hang.</li>
@@ -94,7 +94,7 @@ def EN(H):
     <li><b>The artist comes up with a scene</b> from those details and paints it on canvas in oil, acrylic or pastel.</li>
     <li><b>The painting is shipped</b> on its stretcher, ready to hang. Usually 3–5 days to paint, 48 hours with rush, plus delivery.</li>
   </ol>
-  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Pastel caricature on canvas: a girl and her mountain of depression" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
+  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Pastel caricature on canvas: a girl and her mountain" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
 
   <h2>Caricature prices</h2>
   {H.price_cards()}
@@ -118,20 +118,19 @@ def EN(H):
                              H.crumbs_ld([("Home", home), ("Caricature from photo", S)])]))
 
     t1 = "Gifts for a friend going through a hard time: 9 no-pressure ideas"
-    d1 = "How to support a friend with depression or a rough patch with a gift: 9 ideas, what not to give, and how to give it gently."
+    d1 = "What to give a friend who is having a rough patch: 9 ideas, what to skip, and how to hand it over without making it awkward."
     body = f"""<main class="band"><article class="narrow">
   {H.crumbs_html([("Home", home), ("Blog", BL), ("Gifts for a friend going through a hard time", B1)])}
   <h1>{t1}</h1>
   <p class="meta">27 November 2026 · 6 min read</p>
   {H.hero_cover(B1)}
   <p>When a friend is struggling, you want to do something but don't know what. Words sound fake, "hang in there" doesn't help, and a big gesture can feel overwhelming. A gift works like a note without words: "I'm thinking of you, I expect nothing from you". The key is that it shouldn't demand energy they don't have right now.</p>
-  <p>We're not therapists. This list is about care, not treatment. Depression is treated by professionals; a gift simply reminds someone they're not alone.</p>
 
   <h2>9 gift ideas for a friend who's having a hard time</h2>
   <h3>1. Food they don't have to cook</h3>
   <p>When energy runs out, proper meals are the first thing to go. A delivery of their favourite dish, soup in containers for a few days or a voucher for a café near home takes one daily task off their plate.</p>
   <h3>2. Help with chores</h3>
-  <p>A paid cleaning session, laundry, or simply "I'll come over on Saturday and do the dishes". It sounds mundane, but for someone with depression a pile of dishes can feel like a real mountain.</p>
+  <p>A paid cleaning session, laundry, or simply "I'll come over on Saturday and do the dishes". It sounds mundane, but some weeks a pile of dishes looks like Everest.</p>
   <h3>3. Something soft and warm</h3>
   <p>A throw, warm socks, an oversized hoodie. Things you can wrap yourself in give a sense of safety without any effort.</p>
   <h3>4. A handwritten note or letter</h3>
@@ -144,15 +143,14 @@ def EN(H):
   <p>Reading is hard when concentration is low. Listening can be done lying down, with no effort at all.</p>
   <h3>8. A painting that makes them smile</h3>
   <p>We make gifts like this ourselves, so here's honestly why they work. An artist turns your friend's sad photo into a <a href="{S}">kind caricature painted on canvas</a>: the situation becomes funny, never the person. The painting stays on the wall and quietly reminds them that someone sees how it is and laughs with them, not at them. See what it looks like <a href="{home}">on our home page</a>.</p>
-  <h3>9. A paid session with a professional, only if they want it</h3>
-  <p>If your friend has said they'd like to see a therapist but keeps putting it off because of money, help with the cost can be the most valuable gift. Don't make it a surprise and don't push.</p>
+  <h3>9. Something silly to do together</h3>
+  <p>A thousand-piece cat puzzle, karaoke at home, a late-night hunt for the strangest ice cream flavour. Nothing useful, just something ridiculous you do together. Evenings like that get remembered longer than expensive gifts.</p>
 
   <h2>What not to give</h2>
   <ul>
     <li><b>"How to be happy" books</b> and motivational posters. They read like a reproach.</li>
     <li><b>A gym membership</b> with a hint that "you need to move more". One more obligation they won't keep and will blame themselves for.</li>
     <li><b>Big surprises and parties.</b> A crowd's attention can be exhausting.</li>
-    <li><b>Alcohol.</b> It makes things worse and doesn't mix well with medication.</li>
   </ul>
 
   <h2>How to give it gently</h2>
@@ -162,7 +160,6 @@ def EN(H):
     <li><b>In private.</b> Not in front of everyone, so they can react however they can right now.</li>
     <li><b>And stay close afterwards.</b> A gift opens a conversation, it doesn't replace it.</li>
   </ul>
-  {H.help_block()}
   {H.cta("Want to give your friend a painting nobody can look at without smiling?")}
 </article></main>
 {H.more_links(B1)}"""
@@ -255,7 +252,7 @@ def FR(H):
 
   <h2>Comment commander un portrait d'après photo</h2>
   <ol>
-    <li><b>Envoyez la photo</b> dans le formulaire et écrivez quelques mots sur la personne : ce qu'elle aime, ce qui lui pèse, les sujets à éviter.</li>
+    <li><b>Envoyez la photo</b> dans le formulaire et écrivez quelques mots sur la personne : ce qu'elle aime, ce qui la fait rire, les sujets à éviter.</li>
     <li><b>Choisissez la taille et la technique.</b> Le prix dépend uniquement de la taille.</li>
     <li><b>L'artiste peint</b> pendant 3 à 5 jours, ou 48 heures en express.</li>
     <li><b>Nous vous envoyons le prix de la livraison</b>, vous payez, et le tableau part sur son châssis, prêt à accrocher.</li>
@@ -303,7 +300,7 @@ def FR(H):
     <li><b>L'artiste imagine une scène</b> à partir de ces détails et la peint sur toile, à l'huile, à l'acrylique ou au pastel.</li>
     <li><b>Le tableau est expédié</b> sur son châssis, prêt à accrocher. En général 3 à 5 jours de peinture, 48 heures en express, plus la livraison.</li>
   </ol>
-  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Caricature au pastel sur toile : une jeune femme et sa montagne de déprime" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
+  <figure style="margin:24px 0"><img src="/gift.jpg" alt="Caricature au pastel sur toile : une jeune femme et sa montagne" width="900" height="1200" loading="lazy" style="border:2px solid var(--ink);border-radius:12px;width:100%;max-width:420px"></figure>
 
   <h2>Prix d'une caricature</h2>
   {H.price_cards()}
@@ -327,20 +324,19 @@ def FR(H):
                              H.crumbs_ld([("Accueil", home), ("Caricature d'après photo", S)])]))
 
     t1 = "Quel cadeau pour un ami qui traverse une période difficile : 9 idées sans pression"
-    d1 = "Comment soutenir par un cadeau un ami déprimé ou qui traverse un moment dur : 9 idées, ce qu'il vaut mieux éviter et comment offrir avec délicatesse."
+    d1 = "Quoi offrir à un ami qui traverse une mauvaise passe : 9 idées, ce qu'il vaut mieux éviter et comment l'offrir sans créer de malaise."
     body = f"""<main class="band"><article class="narrow">
   {H.crumbs_html([("Accueil", home), ("Blog", BL), ("Cadeau pour un ami qui va mal", B1)])}
   <h1>{t1}</h1>
   <p class="meta">27 novembre 2026 · 6 min de lecture</p>
   {H.hero_cover(B1)}
   <p>Quand un ami va mal, on a envie de faire quelque chose sans savoir quoi. Les mots sonnent faux, « tiens bon » n'aide pas, et un grand geste peut intimider. Un cadeau agit comme un mot sans paroles : « je pense à toi, je n'attends rien de toi ». L'essentiel est qu'il ne demande pas une énergie que la personne n'a pas en ce moment.</p>
-  <p>Nous ne sommes pas psychologues. Cette sélection parle d'attention, pas de traitement. La dépression se soigne avec des professionnels ; un cadeau rappelle seulement à la personne qu'elle n'est pas seule.</p>
 
   <h2>9 idées de cadeau pour un ami qui va mal</h2>
   <h3>1. Des repas à ne pas cuisiner</h3>
   <p>Quand l'énergie manque, les vrais repas disparaissent en premier. La livraison de son plat préféré, de la soupe en boîtes pour quelques jours ou un bon dans un café près de chez elle retirent une tâche quotidienne.</p>
   <h3>2. Un coup de main à la maison</h3>
-  <p>Un ménage payé, une lessive, ou simplement « je passe samedi faire la vaisselle ». Ça paraît banal, mais pour une personne déprimée, une pile de vaisselle peut être une vraie montagne.</p>
+  <p>Un ménage payé, une lessive, ou simplement « je passe samedi faire la vaisselle ». Ça paraît banal, mais certaines semaines, une pile de vaisselle ressemble à l'Everest.</p>
   <h3>3. Quelque chose de doux et chaud</h3>
   <p>Un plaid, des chaussettes chaudes, un sweat trop grand. Des choses dans lesquelles s'emmitoufler donnent un sentiment de sécurité sans le moindre effort.</p>
   <h3>4. Un mot ou une lettre écrits à la main</h3>
@@ -353,15 +349,14 @@ def FR(H):
   <p>Lire est difficile quand on n'arrive pas à se concentrer. Écouter se fait allongé, sans effort.</p>
   <h3>8. Un tableau qui fait sourire</h3>
   <p>Nous faisons nous-mêmes ce genre de cadeau, alors disons honnêtement pourquoi il fonctionne. Un artiste transforme la photo triste de votre ami en <a href="{S}">caricature tendre peinte sur toile</a> : c'est la situation qui devient drôle, jamais la personne. Le tableau reste au mur et rappelle doucement que quelqu'un voit ce qu'elle vit et rit avec elle, pas d'elle. Voyez à quoi ça ressemble <a href="{home}">sur notre page d'accueil</a>.</p>
-  <h3>9. Une séance chez un professionnel, seulement si la personne le souhaite</h3>
-  <p>Si votre ami a dit vouloir consulter mais repousse pour des raisons d'argent, l'aider à payer peut être le plus beau cadeau. Pas en surprise, et sans insister.</p>
+  <h3>9. Une bêtise à faire ensemble</h3>
+  <p>Un puzzle de mille chats, un karaoké à la maison, une virée nocturne pour trouver le parfum de glace le plus bizarre. Rien d'utile, juste une idée absurde à partager. On se souvient de ces soirées bien plus longtemps que des cadeaux chers.</p>
 
   <h2>Ce qu'il vaut mieux éviter</h2>
   <ul>
     <li><b>Les livres « comment être heureux »</b> et les posters motivants. Ils sonnent comme un reproche.</li>
     <li><b>Un abonnement à la salle de sport</b> avec le sous-entendu « tu devrais bouger ». Une obligation de plus, qu'elle ne tiendra pas et se reprochera.</li>
     <li><b>Les grosses surprises et les fêtes.</b> L'attention d'un groupe peut épuiser.</li>
-    <li><b>L'alcool.</b> Il aggrave l'état et se marie mal avec les traitements.</li>
   </ul>
 
   <h2>Comment offrir avec délicatesse</h2>
@@ -371,7 +366,6 @@ def FR(H):
     <li><b>En tête-à-tête.</b> Pas devant tout le monde, pour que la personne réagisse comme elle le peut.</li>
     <li><b>Et restez présent ensuite.</b> Un cadeau ouvre la conversation, il ne la remplace pas.</li>
   </ul>
-  {H.help_block()}
   {H.cta("Envie d'offrir à votre ami un tableau qu'on ne peut pas regarder sans sourire ?")}
 </article></main>
 {H.more_links(B1)}"""
