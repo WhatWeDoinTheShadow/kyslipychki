@@ -41,8 +41,8 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
 </script>
 <script src="/config.js" defer></script>
 <link rel="preload" href="/assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/page.css?v=20261226">
-<script type="module" src="/assets/ui/site.js?v=20261226"></script>
+<link rel="stylesheet" href="/assets/page.css?v=20261226b">
+<script type="module" src="/assets/ui/site.js?v=20261226b"></script>
 </head>
 <body>
 <nav aria-label="Main menu">
@@ -106,6 +106,14 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
         <p>And this is the same person seeing the portrait. The photo, the painting and the reaction are all real. <a href="/en/our-work/">See all our work</a></p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="reviews" hidden>
+  <div class="wrap">
+    <h2>What people say</h2>
+    <div class="rvsum" id="rvsum"></div>
+    <div class="rvs" id="rvs"></div>
   </div>
 </section>
 
@@ -276,14 +284,6 @@ try{if(localStorage.getItem('kp_consent')==='yes')gtag('consent','update',{analy
       </ol>
       <p class="sample">Want to share the reaction with us? Reply to your confirmation email with the video. We'll only show it on the site if the person in it agrees.</p>
     </div>
-  </div>
-</section>
-
-<section class="band" id="reviews" hidden>
-  <div class="wrap">
-    <h2>What people say</h2>
-    <div class="rvsum" id="rvsum"></div>
-    <div class="rvs" id="rvs"></div>
   </div>
 </section>
 

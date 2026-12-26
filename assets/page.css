@@ -248,6 +248,7 @@ details.q p,article details p{margin:0 0 20px}
 .rvc blockquote{margin:0;white-space:pre-line}.rvc figcaption{font-weight:800;margin-top:auto}
 .rvc figcaption span{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
 .rvc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+#reviews{padding-top:0}
 .rvsum{font-size:19px;color:var(--soft)}
 
 /* картки статей */
